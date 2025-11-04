@@ -27,6 +27,49 @@ export const HomePage: React.FC = () => {
             </ul>
           </div>
 
+          <div style={{ marginTop: '30px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            {!userData.username && (
+              <a
+                href="/profile-setup"
+                style={{
+                  padding: '10px 20px',
+                  backgroundColor: '#0088cc',
+                  color: 'white',
+                  textDecoration: 'none',
+                  borderRadius: '4px',
+                }}
+              >
+                Set Username
+              </a>
+            )}
+
+            <a
+              href="/contacts"
+              style={{
+                padding: '10px 20px',
+                backgroundColor: '#28a745',
+                color: 'white',
+                textDecoration: 'none',
+                borderRadius: '4px',
+              }}
+            >
+              View Contacts
+            </a>
+
+            <a
+              href="/settings"
+              style={{
+                padding: '10px 20px',
+                backgroundColor: '#6c757d',
+                color: 'white',
+                textDecoration: 'none',
+                borderRadius: '4px',
+              }}
+            >
+              Settings
+            </a>
+          </div>
+
           <button
             onClick={() => {
               localStorage.clear();

@@ -44,8 +44,12 @@ export const VerifyPage: React.FC = () => {
         localStorage.setItem('refreshToken', refreshToken);
         localStorage.setItem('user', JSON.stringify(user));
 
-        // Navigate to main app
-        navigate('/');
+        // Navigate to profile setup if no username, otherwise home
+        if (!user.username) {
+          navigate('/profile-setup');
+        } else {
+          navigate('/');
+        }
       } else if (result.errors) {
         const errorCode = result.errors[0]?.extensions?.code;
 
