@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { REGISTER_PHONE } from '../../graphql/mutations/registerPhone';
+import * as S from './RegisterPage.styles';
 
 interface RegisterFormData {
   phoneNumber: string;
@@ -43,14 +44,14 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '100px auto', padding: '20px' }}>
-      <h1>Register</h1>
-      <p>Enter your phone number to get started</p>
+    <S.Container>
+      <S.Title>Register</S.Title>
+      <S.Subtitle>Enter your phone number to get started</S.Subtitle>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div style={{ marginBottom: '20px' }}>
-          <label htmlFor="phoneNumber">Phone Number</label>
-          <input
+      <S.Form onSubmit={handleSubmit(onSubmit)}>
+        <S.FormGroup>
+          <S.Label htmlFor="phoneNumber">Phone Number</S.Label>
+          <S.Input
             id="phoneNumber"
             type="tel"
             placeholder="+1234567890"
@@ -61,44 +62,20 @@ export const RegisterPage: React.FC = () => {
                 message: 'Phone number must be in E.164 format (e.g., +12345678900)',
               },
             })}
-            style={{
-              width: '100%',
-              padding: '10px',
-              fontSize: '16px',
-              border: '1px solid #ccc',
-              borderRadius: '4px',
-            }}
           />
           {errors.phoneNumber && (
-            <span style={{ color: 'red', fontSize: '14px' }}>
-              {errors.phoneNumber.message}
-            </span>
+            <S.ErrorText>{errors.phoneNumber.message}</S.ErrorText>
           )}
-        </div>
+        </S.FormGroup>
 
         {errorMessage && (
-          <div style={{ color: 'red', marginBottom: '20px' }}>
-            {errorMessage}
-          </div>
+          <S.ErrorMessage>{errorMessage}</S.ErrorMessage>
         )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          style={{
-            width: '100%',
-            padding: '12px',
-            fontSize: '16px',
-            backgroundColor: loading ? '#ccc' : '#0088cc',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: loading ? 'not-allowed' : 'pointer',
-          }}
-        >
+        <S.SubmitButton type="submit" disabled={loading} $disabled={loading}>
           {loading ? 'Sending...' : 'Send Verification Code'}
-        </button>
-      </form>
-    </div>
+        </S.SubmitButton>
+      </S.Form>
+    </S.Container>
   );
 };
