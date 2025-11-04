@@ -1,0 +1,385 @@
+<tech-stack>
+  <overview>
+    This document defines the complete, opinionated tech stack for autonomous development.
+    All agents MUST follow these patterns, conventions, and rules when implementing stories.
+  </overview>
+
+  <frontend>
+    <framework>
+      <name>React 18</name>
+      <language>TypeScript</language>
+      <bundler>Vite 5</bundler>
+      <description>Modern React with TypeScript for type-safe UI development</description>
+    </framework>
+
+    <styling>
+      <library>styled-components</library>
+      <usage>
+        - Use styled-components for ALL styling (no CSS files, no inline styles)
+        - Create styled components in separate .styles.ts files
+        - Use ThemeProvider for consistent theming
+        - Import { styled } from 'styled-components'
+      </usage>
+      <example>
+import styled from 'styled-components';
+
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  padding: ${({ theme }) => theme.spacing.md};
+  background-color: ${({ theme }) => theme.colors.background};
+`;
+      </example>
+    </styling>
+
+    <routing>
+      <library>React Router v6</library>
+      <usage>
+        - Use createBrowserRouter for routing configuration
+        - Define routes in src/routes/index.tsx
+        - Use Route, Routes, Link, useNavigate from react-router-dom
+      </usage>
+      <example>
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { Layout } from '../components/Layout/Layout';
+import { Home } from '../pages/Home';
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: &lt;Layout /&gt;,
+    children: [
+      { index: true, element: &lt;Home /&gt; },
+      { path: 'about', element: &lt;About /&gt; }
+    ]
+  }
+]);
+      </example>
+    </routing>
+
+    <graphql>
+      <library>Apollo Client</library>
+      <usage>
+        - Use @apollo/client for GraphQL operations
+        - Configure Apollo Client in src/graphql/client.ts
+        - Store queries in src/graphql/queries/
+        - Store mutations in src/graphql/mutations/
+        - Use useQuery hook for data fetching
+        - Use useMutation hook for data modification
+        - Use useSubscription hook for real-time updates
+      </usage>
+      <example>
+// Query
+import { gql, useQuery } from '@apollo/client';
+
+const GET_USERS = gql`
+  query GetUsers {
+    users {
+      id
+      email
+      name
+    }
+  }
+`;
+
+const { data, loading, error } = useQuery(GET_USERS);
+
+// Mutation
+const CREATE_USER = gql`
+  mutation CreateUser($input: CreateUserInput!) {
+    createUser(input: $input) {
+      id
+      email
+      name
+    }
+  }
+`;
+
+const [createUser] = useMutation(CREATE_USER);
+      </example>
+    </graphql>
+
+    <icons>
+      <library>lucide-react</library>
+      <usage>
+        - Use lucide-react for ALL icons
+        - Import icons directly: import { User, Settings } from 'lucide-react'
+        - Do NOT use other icon libraries
+      </usage>
+      <example>
+import { User, Settings, LogOut } from 'lucide-react';
+
+const Header = () => (
+  &lt;header&gt;
+    &lt;User size={24} /&gt;
+    &lt;Settings size={24} /&gt;
+    &lt;LogOut size={24} /&gt;
+  &lt;/header&gt;
+);
+      </example>
+    </icons>
+
+    <folder-structure>
+      <rule>src/components/{feature}/{ComponentName}.tsx - Feature-based components</rule>
+      <rule>src/components/{feature}/{ComponentName}.styles.ts - Styled components</rule>
+      <rule>src/pages/{PageName}.tsx - Page components</rule>
+      <rule>src/routes/index.tsx - Routing configuration</rule>
+      <rule>src/graphql/client.ts - Apollo Client setup</rule>
+      <rule>src/graphql/queries/{queryName}.ts - GraphQL queries</rule>
+      <rule>src/graphql/mutations/{mutationName}.ts - GraphQL mutations</rule>
+      <rule>src/theme/theme.ts - Theme configuration</rule>
+    </folder-structure>
+
+    <typescript-rules>
+      <rule critical="true">NO `any` types allowed - use specific types or generics</rule>
+      <rule critical="true">NO `unknown` types allowed unless absolutely necessary with type guards</rule>
+      <rule>Enable strict mode in tsconfig.json</rule>
+      <rule>All props must be typed with interfaces or types</rule>
+      <rule>Use React.FC&lt;PropsType&gt; for functional components</rule>
+      <rule>Export interfaces/types separately</rule>
+    </typescript-rules>
+
+    <patterns>
+      <pattern name="Component Structure">
+// {ComponentName}.tsx
+import React from 'react';
+import { Container, Title } from './{ComponentName}.styles';
+
+interface {ComponentName}Props {
+  title: string;
+  onAction: () => void;
+}
+
+export const {ComponentName}: React.FC&lt;{ComponentName}Props&gt; = ({ title, onAction }) => {
+  return (
+    &lt;Container&gt;
+      &lt;Title&gt;{title}&lt;/Title&gt;
+    &lt;/Container&gt;
+  );
+};
+      </pattern>
+
+      <pattern name="GraphQL Integration">
+// Define query
+const GET_DATA = gql`
+  query GetData($id: ID!) {
+    data(id: $id) {
+      id
+      field
+    }
+  }
+`;
+
+// Use in component
+const Component = () => {
+  const { data, loading, error } = useQuery(GET_DATA, {
+    variables: { id: '123' }
+  });
+
+  if (loading) return &lt;div&gt;Loading...&lt;/div&gt;;
+  if (error) return &lt;div&gt;Error: {error.message}&lt;/div&gt;;
+
+  return &lt;div&gt;{data.field}&lt;/div&gt;;
+};
+      </pattern>
+    </patterns>
+  </frontend>
+
+  <backend>
+    <framework>
+      <name>NestJS</name>
+      <language>TypeScript</language>
+      <server>Fastify</server>
+      <description>Production-ready Node.js framework with dependency injection</description>
+    </framework>
+
+    <graphql>
+      <library>Mercurius with @nestjs/mercurius</library>
+      <approach>Code-first with @nestjs/graphql</approach>
+      <usage>
+        - Use code-first approach (decorators generate schema)
+        - Use @ObjectType for GraphQL types
+        - Use @Field decorator for GraphQL fields
+        - Use @Resolver, @Query, @Mutation, @Subscription decorators
+        - GraphQL schema auto-generated from TypeScript classes
+      </usage>
+    </graphql>
+
+    <database>
+      <type>PostgreSQL</type>
+      <provider>Neon (cloud-hosted)</provider>
+      <orm>TypeORM</orm>
+      <approach>Code-first with migrations</approach>
+      <usage>
+        - Use TypeORM decorators for entity definitions
+        - Use @Entity, @Column, @PrimaryGeneratedColumn, etc.
+        - Generate migrations after entity changes
+        - Always run migrations before deployment
+      </usage>
+    </database>
+
+    <architecture>
+      <type>Single Module</type>
+      <description>All code in src/ directory, organized by type (entities, resolvers, services)</description>
+      <rationale>Simplicity for small to medium projects - avoid over-engineering with multiple modules</rationale>
+    </architecture>
+
+    <folder-structure>
+      <rule>src/entities/{Entity}.entity.ts - Database entities with TypeORM decorators</rule>
+      <rule>src/resolvers/{Entity}.resolver.ts - GraphQL resolvers with NestJS decorators</rule>
+      <rule>src/services/{Entity}.service.ts - Business logic services</rule>
+      <rule>src/decorators/{Decorator}.decorator.ts - Custom decorators</rule>
+      <rule>src/enums/{Enum}.enum.ts - Enum definitions</rule>
+      <rule>src/config/ - Configuration files</rule>
+      <rule>src/migrations/ - TypeORM migrations</rule>
+      <rule>src/app.module.ts - Main application module</rule>
+      <rule>src/main.ts - Application entry point</rule>
+    </folder-structure>
+
+    <typescript-rules>
+      <rule critical="true">NO `any` types allowed - use specific types or generics</rule>
+      <rule critical="true">NO `unknown` types allowed unless absolutely necessary with type guards</rule>
+      <rule>Enable strict mode in tsconfig.json</rule>
+      <rule>All DTOs must be typed with classes</rule>
+      <rule>Use proper decorators for dependency injection</rule>
+      <rule>Export types/interfaces separately</rule>
+    </typescript-rules>
+
+    <patterns>
+      <pattern name="Entity Definition">
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { ObjectType, Field, ID } from '@nestjs/graphql';
+
+@ObjectType()
+@Entity('table_name')
+export class EntityName {
+  @Field(() => ID)
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Field()
+  @Column()
+  fieldName: string;
+
+  @Field()
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @Field()
+  @UpdateDateColumn()
+  updatedAt: Date;
+}
+      </pattern>
+
+      <pattern name="Resolver Definition">
+import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { EntityName } from '../entities/EntityName.entity';
+import { EntityNameService } from '../services/EntityName.service';
+
+@Resolver(() => EntityName)
+export class EntityNameResolver {
+  constructor(private readonly entityService: EntityNameService) {}
+
+  @Query(() => [EntityName])
+  async entities(): Promise&lt;EntityName[]&gt; {
+    return this.entityService.findAll();
+  }
+
+  @Mutation(() => EntityName)
+  async createEntity(@Args('input') input: CreateEntityInput): Promise&lt;EntityName&gt; {
+    return this.entityService.create(input);
+  }
+}
+      </pattern>
+
+      <pattern name="Service Definition">
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { EntityName } from '../entities/EntityName.entity';
+
+@Injectable()
+export class EntityNameService {
+  constructor(
+    @InjectRepository(EntityName)
+    private readonly repository: Repository&lt;EntityName&gt;,
+  ) {}
+
+  async findAll(): Promise&lt;EntityName[]&gt; {
+    return this.repository.find();
+  }
+
+  async create(data: Partial&lt;EntityName&gt;): Promise&lt;EntityName&gt; {
+    const entity = this.repository.create(data);
+    return this.repository.save(entity);
+  }
+}
+      </pattern>
+    </patterns>
+
+    <migrations>
+      <workflow>
+        1. Create or modify entity with TypeORM decorators
+        2. Generate migration: npm run typeorm migration:generate -- -n MigrationName
+        3. Review generated migration in src/migrations/
+        4. Run migration: npm run typeorm migration:run
+        5. Verify database schema matches entities
+      </workflow>
+      <rules>
+        <rule>ALWAYS generate migrations after entity changes</rule>
+        <rule>ALWAYS run migrations before build/deploy</rule>
+        <rule>NEVER modify generated migrations manually unless necessary</rule>
+        <rule>Use descriptive migration names (e.g., AddUserEmailColumn)</rule>
+      </rules>
+    </migrations>
+  </backend>
+
+  <development-workflow>
+    <rule>When implementing a story:
+      1. Read story + context carefully
+      2. Determine which entities/services/resolvers need changes
+      3. Frontend: Create/modify components, pages, GraphQL operations
+      4. Backend: Create/modify entities, resolvers, services
+      5. If entities changed: Generate and run migrations
+      6. Install any new dependencies (npm install)
+      7. Run builds (frontend + backend)
+      8. Run linters
+      9. Verify servers start successfully
+      10. Commit with descriptive message
+    </rule>
+
+    <error-handling>
+      <rule>If migration fails: Analyze error, fix entity/migration, retry</rule>
+      <rule>If build fails: Analyze TypeScript errors, fix issues, retry</rule>
+      <rule>If dependency conflicts: Try different versions, check compatibility</rule>
+      <rule>Maximum 10 retry attempts before escalating to human</rule>
+    </error-handling>
+
+    <testing>
+      <rule>NO unit tests required (as specified)</rule>
+      <rule>NO Docker required (as specified)</rule>
+      <rule>Testing = successful build + server verification</rule>
+    </testing>
+
+    <commit-messages>
+      <format>Implement story: {story-key}</format>
+      <example>Implement story: 1-2-user-authentication</example>
+    </commit-messages>
+  </development-workflow>
+
+  <forbidden-practices>
+    <practice>Using `any` or `unknown` types without justification</practice>
+    <practice>Mixing CSS files with styled-components</practice>
+    <practice>Using icon libraries other than lucide-react</practice>
+    <practice>Creating NestJS modules for small projects (use single module)</practice>
+    <practice>Skipping migrations after entity changes</practice>
+    <practice>Manual database schema changes without migrations</practice>
+    <practice>Committing before successful build</practice>
+  </forbidden-practices>
+
+  <version-info>
+    <last-updated>2025-11-03</last-updated>
+    <bmm-version>7.0.0</bmm-version>
+    <paradigm>autonomous-development</paradigm>
+  </version-info>
+</tech-stack>

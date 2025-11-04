@@ -1,0 +1,50 @@
+# Setup Project Workflow Configuration
+name: setup-project
+description: "Autonomous project scaffolding workflow that generates complete frontend/backend structure with opinionated tech stack, environment configuration, and initial setup verification."
+author: "BMad"
+
+# Critical variables
+config_source: "{project-root}/bmad/bmm/config.yaml"
+output_folder: "{config_source}:output_folder"
+user_name: "{config_source}:user_name"
+communication_language: "{config_source}:communication_language"
+document_output_language: "{config_source}:document_output_language"
+tech_stack: "{config_source}:tech_stack"
+date: system-generated
+
+# Input requirements - We work from architecture document
+recommended_inputs:
+  - architecture: "Architecture document with technical decisions"
+  - prd: "Product Requirements Document"
+  - epics: "Epic definitions with user stories"
+
+# Input file references
+architecture_file: "{output_folder}/architecture.md"
+prd_file: "{output_folder}/bmm-PRD.md or PRD.md or product-requirements.md"
+epics_file: "{output_folder}/bmm-epics.md or epics.md"
+
+# Module path and component files
+installed_path: "{project-root}/bmad/bmm/workflows/3-solutioning/setup-project"
+instructions: "{installed_path}/instructions.md"
+validation: "{installed_path}/checklist.md"
+template: false  # This is an action workflow
+
+# Template references for scaffolding
+templates_path: "{project-root}/bmad/bmm/templates"
+frontend_templates: "{templates_path}/frontend"
+backend_templates: "{templates_path}/backend"
+tech_stack_template: "{templates_path}/tech-stack.xml"
+
+# Workflow metadata
+version: "7.0.0"
+paradigm: "autonomous-scaffolding"
+execution_time: "5-15 minutes depending on project complexity"
+features:
+  - "Autonomous project structure generation"
+  - "Environment configuration and credential management"
+  - "Database connection verification"
+  - "Initial migration setup"
+  - "Build verification"
+  - "Tech stack enforcement"
+
+standalone: false  # Auto-triggered by architecture workflow

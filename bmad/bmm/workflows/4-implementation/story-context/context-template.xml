@@ -1,0 +1,90 @@
+<story-context id="bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>{{epic_id}}</epicId>
+    <storyId>{{story_id}}</storyId>
+    <title>{{story_title}}</title>
+    <status>{{story_status}}</status>
+    <generatedAt>{{date}}</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>{{story_path}}</sourceStoryPath>
+  </metadata>
+
+  <tech-stack>
+    <frontend>
+      <framework>React 18 with TypeScript</framework>
+      <styling>styled-components - use ThemeProvider for consistent theming</styling>
+      <graphql>Apollo Client - useQuery for reads, useMutation for writes, useSubscription for real-time</graphql>
+      <routing>React Router v6 - use createBrowserRouter</routing>
+      <icons>lucide-react - import { IconName } from 'lucide-react'</icons>
+      <folder-structure>
+        <components>src/components/{feature}/{ComponentName}.tsx</components>
+        <pages>src/pages/{PageName}.tsx</pages>
+        <routes>src/routes/index.tsx</routes>
+        <graphql>src/graphql/{queries|mutations|subscriptions}/{name}.ts</graphql>
+      </folder-structure>
+      <rules>
+        <rule critical="true">NO any or unknown types allowed</rule>
+        <rule>Use styled-components for ALL styling (no CSS files)</rule>
+        <rule>Create styled components in separate .styles.ts files</rule>
+        <rule>All props must be typed with interfaces</rule>
+      </rules>
+    </frontend>
+
+    <backend>
+      <framework>NestJS with TypeScript and Fastify</framework>
+      <graphql>Mercurius with code-first approach</graphql>
+      <database>TypeORM with PostgreSQL (Neon)</database>
+      <folder-structure>
+        <entities>src/entities/{Entity}.entity.ts</entities>
+        <resolvers>src/resolvers/{Entity}.resolver.ts</resolvers>
+        <services>src/services/{Entity}.service.ts</services>
+        <decorators>src/decorators/{Decorator}.decorator.ts</decorators>
+        <enums>src/enums/{Enum}.enum.ts</enums>
+      </folder-structure>
+      <rules>
+        <rule critical="true">NO any or unknown types allowed</rule>
+        <rule>Use @ObjectType, @Field decorators for GraphQL schemas</rule>
+        <rule>Use @Entity, @Column, @ManyToOne, etc. for TypeORM</rule>
+        <rule>Use @Resolver, @Query, @Mutation, @Subscription for endpoints</rule>
+        <rule>Single module architecture - all code in src/</rule>
+        <rule>Generate migrations after entity changes</rule>
+      </rules>
+    </backend>
+
+    <development-workflow>
+      <step>1. Read story + context carefully</step>
+      <step>2. Determine entities/services/resolvers needed</step>
+      <step>3. Frontend: Create/modify components, pages, GraphQL operations</step>
+      <step>4. Backend: Create/modify entities, resolvers, services</step>
+      <step>5. If entities changed: npm run migration:generate then migration:run</step>
+      <step>6. Install new dependencies if needed</step>
+      <step>7. Run builds (frontend + backend)</step>
+      <step>8. Run linters</step>
+      <step>9. Verify servers start successfully</step>
+      <step>10. Commit with format: "Implement story: {story-key}"</step>
+    </development-workflow>
+  </tech-stack>
+
+  <story>
+    <asA>{{as_a}}</asA>
+    <iWant>{{i_want}}</iWant>
+    <soThat>{{so_that}}</soThat>
+    <tasks>{{story_tasks}}</tasks>
+  </story>
+
+  <acceptanceCriteria>{{acceptance_criteria}}</acceptanceCriteria>
+
+  <artifacts>
+    <docs>{{docs_artifacts}}</docs>
+    <code>{{code_artifacts}}</code>
+    <dependencies>{{dependencies_artifacts}}</dependencies>
+  </artifacts>
+
+  <constraints>{{constraints}}</constraints>
+  <interfaces>{{interfaces}}</interfaces>
+  <tests>
+    <standards>{{test_standards}}</standards>
+    <locations>{{test_locations}}</locations>
+    <ideas>{{test_ideas}}</ideas>
+  </tests>
+</story-context>

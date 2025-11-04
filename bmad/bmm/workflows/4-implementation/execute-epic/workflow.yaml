@@ -1,0 +1,30 @@
+# Execute Epic Workflow - Autonomous Epic Orchestration
+name: execute-epic
+description: "Autonomously execute an entire epic: context all stories, implement them sequentially, run code review, and mark epic complete"
+author: "BMad"
+version: "7.0.0-autonomous"
+
+# Critical variables
+config_source: "{project-root}/bmad/bmm/config.yaml"
+output_folder: "{config_source}:output_folder"
+user_name: "{config_source}:user_name"
+communication_language: "{config_source}:communication_language"
+story_dir: "{config_source}:dev_story_location"
+tech_stack: "{config_source}:tech_stack"
+date: system-generated
+
+# Epic parameter (required)
+epic_number: "" # User provides epic number (e.g., 1, 2, 3)
+
+# Workflow components
+installed_path: "{project-root}/bmad/bmm/workflows/4-implementation/execute-epic"
+instructions: "{installed_path}/instructions.md"
+template: false # Action workflow
+
+# Related workflows
+epic_tech_context_workflow: "{project-root}/bmad/bmm/workflows/4-implementation/epic-tech-context/workflow.yaml"
+story_context_workflow: "{project-root}/bmad/bmm/workflows/4-implementation/story-context/workflow.yaml"
+dev_story_workflow: "{project-root}/bmad/bmm/workflows/4-implementation/dev-story/workflow.yaml"
+code_review_workflow: "{project-root}/bmad/bmm/workflows/4-implementation/code-review/workflow.yaml"
+
+standalone: true
