@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { gql } from '@apollo/client';
+import * as S from './SessionsPage.styles';
 
 const GET_SESSIONS = gql`
   query GetActiveSessions {
@@ -86,70 +87,41 @@ export const SessionsPage: React.FC = () => {
   };
 
   if (loading) {
-    return <div style={{ padding: '40px' }}>Loading sessions...</div>;
+    return <S.LoadingText>Loading sessions...</S.LoadingText>;
   }
 
   return (
-    <div style={{ padding: '40px', maxWidth: '800px', margin: '0 auto' }}>
-      <h1>Active Sessions</h1>
-      <p>Manage devices where you're logged in</p>
+    <S.Container>
+      <S.Title>Active Sessions</S.Title>
+      <S.Subtitle>Manage devices where you're logged in</S.Subtitle>
 
-      <div style={{ marginTop: '20px' }}>
+      <S.SessionList>
         {sessions.map((session) => (
-          <div
-            key={session.id}
-            style={{
-              padding: '15px',
-              marginBottom: '10px',
-              border: '1px solid #ddd',
-              borderRadius: '8px',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <strong>{session.platform.toUpperCase()}</strong>
-                <div style={{ fontSize: '14px', color: '#666' }}>
+          <S.SessionCard key={session.id}>
+            <S.SessionInfo>
+              <S.SessionDetails>
+                <S.Platform>{session.platform.toUpperCase()}</S.Platform>
+                <S.DetailText>
                   Device: {session.deviceId}
-                </div>
-                <div style={{ fontSize: '14px', color: '#666' }}>
+                </S.DetailText>
+                <S.DetailText>
                   IP: {session.ipAddress}
-                </div>
-                <div style={{ fontSize: '14px', color: '#666' }}>
+                </S.DetailText>
+                <S.DetailText>
                   Last Active: {new Date(session.lastActive).toLocaleString()}
-                </div>
-              </div>
-              <button
-                onClick={() => revokeSession(session.id)}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: '#dc3545',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                }}
-              >
+                </S.DetailText>
+              </S.SessionDetails>
+              <S.RevokeButton onClick={() => revokeSession(session.id)}>
                 Revoke
-              </button>
-            </div>
-          </div>
+              </S.RevokeButton>
+            </S.SessionInfo>
+          </S.SessionCard>
         ))}
-      </div>
+      </S.SessionList>
 
-      <button
-        onClick={() => window.history.back()}
-        style={{
-          marginTop: '20px',
-          padding: '10px 20px',
-          backgroundColor: '#6c757d',
-          color: 'white',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: 'pointer',
-        }}
-      >
+      <S.BackButton onClick={() => window.history.back()}>
         Back
-      </button>
-    </div>
+      </S.BackButton>
+    </S.Container>
   );
 };

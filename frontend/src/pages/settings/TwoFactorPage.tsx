@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { gql } from '@apollo/client';
+import * as S from './TwoFactorPage.styles';
 
 const ENABLE_2FA = gql`
   mutation Enable2FA {
@@ -86,43 +87,27 @@ export const TwoFactorPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '500px', margin: '100px auto', padding: '20px' }}>
-      <h1>Two-Factor Authentication</h1>
+    <S.Container>
+      <S.Title>Two-Factor Authentication</S.Title>
 
       {!setup2FAMode ? (
         <div>
-          <p>Add an extra layer of security to your account</p>
-          <button
-            onClick={start2FASetup}
-            disabled={loading}
-            style={{
-              padding: '12px 24px',
-              fontSize: '16px',
-              backgroundColor: loading ? '#ccc' : '#0088cc',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: loading ? 'not-allowed' : 'pointer',
-            }}
-          >
+          <S.Description>Add an extra layer of security to your account</S.Description>
+          <S.PrimaryButton onClick={start2FASetup} disabled={loading} $disabled={loading}>
             {loading ? 'Setting up...' : 'Enable 2FA'}
-          </button>
+          </S.PrimaryButton>
         </div>
       ) : (
         <div>
-          <p>Scan this QR code with your authenticator app:</p>
+          <S.Description>Scan this QR code with your authenticator app:</S.Description>
           {qrCodeUrl && (
-            <img
-              src={qrCodeUrl}
-              alt="2FA QR Code"
-              style={{ width: '256px', height: '256px', marginBottom: '20px' }}
-            />
+            <S.QRCodeImage src={qrCodeUrl} alt="2FA QR Code" />
           )}
 
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div style={{ marginBottom: '20px' }}>
-              <label htmlFor="token">Enter 6-digit code from your app:</label>
-              <input
+          <S.Form onSubmit={handleSubmit(onSubmit)}>
+            <S.FormGroup>
+              <S.Label htmlFor="token">Enter 6-digit code from your app:</S.Label>
+              <S.TokenInput
                 id="token"
                 type="text"
                 placeholder="123456"
@@ -134,62 +119,26 @@ export const TwoFactorPage: React.FC = () => {
                     message: 'Token must be 6 digits',
                   },
                 })}
-                style={{
-                  width: '100%',
-                  padding: '10px',
-                  fontSize: '24px',
-                  textAlign: 'center',
-                  letterSpacing: '8px',
-                  border: '1px solid #ccc',
-                  borderRadius: '4px',
-                }}
               />
               {errors.token && (
-                <span style={{ color: 'red', fontSize: '14px' }}>
-                  {errors.token.message}
-                </span>
+                <S.ErrorText>{errors.token.message}</S.ErrorText>
               )}
-            </div>
+            </S.FormGroup>
 
             {errorMessage && (
-              <div style={{ color: 'red', marginBottom: '20px' }}>
-                {errorMessage}
-              </div>
+              <S.ErrorMessage>{errorMessage}</S.ErrorMessage>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              style={{
-                width: '100%',
-                padding: '12px',
-                fontSize: '16px',
-                backgroundColor: loading ? '#ccc' : '#0088cc',
-                color: 'white',
-                border: 'none',
-                borderRadius: '4px',
-                cursor: loading ? 'not-allowed' : 'pointer',
-              }}
-            >
+            <S.PrimaryButton type="submit" disabled={loading} $disabled={loading}>
               {loading ? 'Verifying...' : 'Verify and Enable'}
-            </button>
-          </form>
+            </S.PrimaryButton>
+          </S.Form>
         </div>
       )}
 
-      <button
-        onClick={() => window.history.back()}
-        style={{
-          marginTop: '20px',
-          padding: '10px 20px',
-          backgroundColor: 'transparent',
-          color: '#0088cc',
-          border: 'none',
-          cursor: 'pointer',
-        }}
-      >
+      <S.SecondaryButton onClick={() => window.history.back()}>
         Cancel
-      </button>
-    </div>
+      </S.SecondaryButton>
+    </S.Container>
   );
 };

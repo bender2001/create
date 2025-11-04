@@ -1,112 +1,66 @@
 import React from 'react';
+import * as S from './HomePage.styles';
 
 export const HomePage: React.FC = () => {
   const user = localStorage.getItem('user');
   const userData = user ? JSON.parse(user) : null;
 
   return (
-    <div style={{ padding: '40px', maxWidth: '800px', margin: '0 auto' }}>
-      <h1>Telegram Clone</h1>
+    <S.Container>
+      <S.Title>Telegram Clone</S.Title>
 
       {userData ? (
         <div>
-          <h2>Welcome, {userData.displayName || userData.phoneNumber}!</h2>
-          <p>Phone: {userData.phoneNumber}</p>
-          {userData.username && <p>Username: @{userData.username}</p>}
+          <S.Welcome>Welcome, {userData.displayName || userData.phoneNumber}!</S.Welcome>
+          <S.UserInfo>Phone: {userData.phoneNumber}</S.UserInfo>
+          {userData.username && <S.UserInfo>Username: @{userData.username}</S.UserInfo>}
 
-          <div style={{ marginTop: '20px' }}>
-            <p>✅ Epic 1 Complete - Authentication System Ready</p>
-            <p>Available features:</p>
-            <ul>
+          <S.FeatureSection>
+            <S.UserInfo>✅ Epic 1 Complete - Authentication System Ready</S.UserInfo>
+            <S.UserInfo>Available features:</S.UserInfo>
+            <S.FeatureList>
               <li>Phone number registration with SMS verification</li>
               <li>Username system</li>
               <li>Profile management</li>
               <li>Contact discovery</li>
               <li>Multi-device sessions</li>
               <li>Two-factor authentication</li>
-            </ul>
-          </div>
+            </S.FeatureList>
+          </S.FeatureSection>
 
-          <div style={{ marginTop: '30px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <S.ButtonGroup>
             {!userData.username && (
-              <a
-                href="/profile-setup"
-                style={{
-                  padding: '10px 20px',
-                  backgroundColor: '#0088cc',
-                  color: 'white',
-                  textDecoration: 'none',
-                  borderRadius: '4px',
-                }}
-              >
+              <S.Link href="/profile-setup" $variant="primary">
                 Set Username
-              </a>
+              </S.Link>
             )}
 
-            <a
-              href="/contacts"
-              style={{
-                padding: '10px 20px',
-                backgroundColor: '#28a745',
-                color: 'white',
-                textDecoration: 'none',
-                borderRadius: '4px',
-              }}
-            >
+            <S.Link href="/contacts" $variant="success">
               View Contacts
-            </a>
+            </S.Link>
 
-            <a
-              href="/settings"
-              style={{
-                padding: '10px 20px',
-                backgroundColor: '#6c757d',
-                color: 'white',
-                textDecoration: 'none',
-                borderRadius: '4px',
-              }}
-            >
+            <S.Link href="/settings" $variant="secondary">
               Settings
-            </a>
-          </div>
+            </S.Link>
+          </S.ButtonGroup>
 
-          <button
+          <S.LogoutButton
             onClick={() => {
               localStorage.clear();
               window.location.href = '/';
             }}
-            style={{
-              marginTop: '20px',
-              padding: '10px 20px',
-              backgroundColor: '#dc3545',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-            }}
           >
             Logout
-          </button>
+          </S.LogoutButton>
         </div>
       ) : (
         <div>
-          <p>Open-source messaging platform built with modern technologies</p>
-          <a
-            href="/register"
-            style={{
-              display: 'inline-block',
-              marginTop: '20px',
-              padding: '12px 24px',
-              backgroundColor: '#0088cc',
-              color: 'white',
-              textDecoration: 'none',
-              borderRadius: '4px',
-            }}
-          >
+          <S.UserInfo>Open-source messaging platform built with modern technologies</S.UserInfo>
+          <S.Link href="/register" $variant="primary">
             Get Started
-          </a>
+          </S.Link>
         </div>
       )}
-    </div>
+    </S.Container>
   );
 };

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { gql } from '@apollo/client';
+import * as S from './ProfileSetupPage.styles';
 
 const SET_USERNAME = gql`
   mutation SetUsername($username: String!) {
@@ -103,14 +104,14 @@ export const ProfileSetupPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '100px auto', padding: '20px' }}>
-      <h1>Complete Your Profile</h1>
-      <p>Choose a unique username</p>
+    <S.Container>
+      <S.Title>Complete Your Profile</S.Title>
+      <S.Subtitle>Choose a unique username</S.Subtitle>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div style={{ marginBottom: '20px' }}>
-          <label htmlFor="username">Username</label>
-          <input
+      <S.Form onSubmit={handleSubmit(onSubmit)}>
+        <S.FormGroup>
+          <S.Label htmlFor="username">Username</S.Label>
+          <S.Input
             id="username"
             type="text"
             placeholder="johndoe"
@@ -121,47 +122,33 @@ export const ProfileSetupPage: React.FC = () => {
                 message: 'Username must be 5-32 characters (letters, numbers, underscore)',
               },
             })}
-            style={{
-              width: '100%',
-              padding: '10px',
-              fontSize: '16px',
-              border: '1px solid #ccc',
-              borderRadius: '4px',
-            }}
           />
           {errors.username && (
-            <span style={{ color: 'red', fontSize: '14px' }}>
-              {errors.username.message}
-            </span>
+            <S.ErrorText>{errors.username.message}</S.ErrorText>
           )}
-          {isCheckingUsername && <span style={{ color: '#666', fontSize: '14px' }}>Checking...</span>}
-          {usernameAvailable === true && <span style={{ color: 'green', fontSize: '14px' }}>✓ Available</span>}
-          {usernameAvailable === false && <span style={{ color: 'red', fontSize: '14px' }}>✗ Taken</span>}
-        </div>
+          {isCheckingUsername && (
+            <S.ValidationText $status="checking">Checking...</S.ValidationText>
+          )}
+          {usernameAvailable === true && (
+            <S.ValidationText $status="available">✓ Available</S.ValidationText>
+          )}
+          {usernameAvailable === false && (
+            <S.ValidationText $status="taken">✗ Taken</S.ValidationText>
+          )}
+        </S.FormGroup>
 
         {errorMessage && (
-          <div style={{ color: 'red', marginBottom: '20px' }}>
-            {errorMessage}
-          </div>
+          <S.ErrorMessage>{errorMessage}</S.ErrorMessage>
         )}
 
-        <button
+        <S.SubmitButton
           type="submit"
           disabled={loading || usernameAvailable === false}
-          style={{
-            width: '100%',
-            padding: '12px',
-            fontSize: '16px',
-            backgroundColor: loading || usernameAvailable === false ? '#ccc' : '#0088cc',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: loading || usernameAvailable === false ? 'not-allowed' : 'pointer',
-          }}
+          $disabled={loading || usernameAvailable === false}
         >
           {loading ? 'Setting Username...' : 'Continue'}
-        </button>
-      </form>
-    </div>
+        </S.SubmitButton>
+      </S.Form>
+    </S.Container>
   );
 };

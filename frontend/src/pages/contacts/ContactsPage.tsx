@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { gql } from '@apollo/client';
+import * as S from './ContactsPage.styles';
 
 const GET_CONTACTS = gql`
   query GetContacts {
@@ -62,91 +63,44 @@ export const ContactsPage: React.FC = () => {
   );
 
   if (loading) {
-    return <div style={{ padding: '40px' }}>Loading contacts...</div>;
+    return <S.Container>Loading contacts...</S.Container>;
   }
 
   return (
-    <div style={{ padding: '40px', maxWidth: '800px', margin: '0 auto' }}>
-      <h1>Contacts</h1>
+    <S.Container>
+      <S.Title>Contacts</S.Title>
 
-      <input
+      <S.SearchInput
         type="text"
         placeholder="Search contacts..."
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        style={{
-          width: '100%',
-          padding: '12px',
-          marginBottom: '20px',
-          fontSize: '16px',
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-        }}
       />
 
-      <div>
+      <S.ContactList>
         {filteredContacts.length === 0 ? (
-          <p>No contacts found. Sync your contacts to get started.</p>
+          <S.EmptyState>No contacts found. Sync your contacts to get started.</S.EmptyState>
         ) : (
           filteredContacts.map((contact) => (
-            <div
-              key={contact.id}
-              style={{
-                padding: '15px',
-                marginBottom: '10px',
-                border: '1px solid #ddd',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '15px',
-              }}
-            >
-              <div
-                style={{
-                  width: '50px',
-                  height: '50px',
-                  borderRadius: '50%',
-                  backgroundColor: '#0088cc',
-                  color: 'white',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '20px',
-                  fontWeight: 'bold',
-                }}
-              >
+            <S.ContactCard key={contact.id}>
+              <S.Avatar>
                 {contact.displayName.charAt(0).toUpperCase()}
-              </div>
-              <div style={{ flex: 1 }}>
-                <strong>{contact.displayName}</strong>
+              </S.Avatar>
+              <S.ContactInfo>
+                <S.ContactName>{contact.displayName}</S.ContactName>
                 {contact.username && (
-                  <div style={{ fontSize: '14px', color: '#666' }}>
-                    @{contact.username}
-                  </div>
+                  <S.ContactDetail>@{contact.username}</S.ContactDetail>
                 )}
-                <div style={{ fontSize: '14px', color: '#666' }}>
-                  {contact.phoneNumber}
-                </div>
-              </div>
-            </div>
+                <S.ContactDetail>{contact.phoneNumber}</S.ContactDetail>
+              </S.ContactInfo>
+            </S.ContactCard>
           ))
         )}
-      </div>
+      </S.ContactList>
 
-      <button
-        onClick={() => window.history.back()}
-        style={{
-          marginTop: '20px',
-          padding: '10px 20px',
-          backgroundColor: '#6c757d',
-          color: 'white',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: 'pointer',
-        }}
-      >
+      <S.BackButton onClick={() => window.history.back()}>
         Back
-      </button>
-    </div>
+      </S.BackButton>
+    </S.Container>
   );
 };

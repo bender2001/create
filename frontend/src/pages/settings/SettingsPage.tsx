@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import * as S from './SettingsPage.styles';
 
 export const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -7,81 +8,40 @@ export const SettingsPage: React.FC = () => {
   const userData = user ? JSON.parse(user) : null;
 
   return (
-    <div style={{ padding: '40px', maxWidth: '600px', margin: '0 auto' }}>
-      <h1>Settings</h1>
+    <S.Container>
+      <S.Title>Settings</S.Title>
 
       {userData && (
-        <div style={{ marginBottom: '30px', padding: '20px', backgroundColor: '#f5f5f5', borderRadius: '8px' }}>
-          <h3>Account Info</h3>
+        <S.AccountInfo>
+          <S.SectionTitle>Account Info</S.SectionTitle>
           <p><strong>Phone:</strong> {userData.phoneNumber}</p>
           {userData.username && <p><strong>Username:</strong> @{userData.username}</p>}
           <p><strong>Display Name:</strong> {userData.displayName}</p>
-        </div>
+        </S.AccountInfo>
       )}
 
       <div>
-        <h3>Security</h3>
+        <S.SectionTitle>Security</S.SectionTitle>
 
-        <div
-          onClick={() => navigate('/settings/sessions')}
-          style={{
-            padding: '15px',
-            marginBottom: '10px',
-            backgroundColor: 'white',
-            border: '1px solid #ddd',
-            borderRadius: '8px',
-            cursor: 'pointer',
-          }}
-        >
-          <strong>Active Sessions</strong>
-          <div style={{ fontSize: '14px', color: '#666' }}>Manage devices where you're logged in</div>
-        </div>
+        <S.SettingsItem onClick={() => navigate('/settings/sessions')}>
+          <S.ItemTitle>Active Sessions</S.ItemTitle>
+          <S.ItemDescription>Manage devices where you're logged in</S.ItemDescription>
+        </S.SettingsItem>
 
-        <div
-          onClick={() => navigate('/settings/2fa')}
-          style={{
-            padding: '15px',
-            marginBottom: '10px',
-            backgroundColor: 'white',
-            border: '1px solid #ddd',
-            borderRadius: '8px',
-            cursor: 'pointer',
-          }}
-        >
-          <strong>Two-Factor Authentication</strong>
-          <div style={{ fontSize: '14px', color: '#666' }}>Add extra security to your account</div>
-        </div>
+        <S.SettingsItem onClick={() => navigate('/settings/2fa')}>
+          <S.ItemTitle>Two-Factor Authentication</S.ItemTitle>
+          <S.ItemDescription>Add extra security to your account</S.ItemDescription>
+        </S.SettingsItem>
 
-        <div
-          onClick={() => navigate('/contacts')}
-          style={{
-            padding: '15px',
-            marginBottom: '10px',
-            backgroundColor: 'white',
-            border: '1px solid #ddd',
-            borderRadius: '8px',
-            cursor: 'pointer',
-          }}
-        >
-          <strong>Contacts</strong>
-          <div style={{ fontSize: '14px', color: '#666' }}>View and manage your contacts</div>
-        </div>
+        <S.SettingsItem onClick={() => navigate('/contacts')}>
+          <S.ItemTitle>Contacts</S.ItemTitle>
+          <S.ItemDescription>View and manage your contacts</S.ItemDescription>
+        </S.SettingsItem>
       </div>
 
-      <button
-        onClick={() => navigate('/')}
-        style={{
-          marginTop: '30px',
-          padding: '10px 20px',
-          backgroundColor: '#6c757d',
-          color: 'white',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: 'pointer',
-        }}
-      >
+      <S.BackButton onClick={() => navigate('/')}>
         Back to Home
-      </button>
-    </div>
+      </S.BackButton>
+    </S.Container>
   );
 };

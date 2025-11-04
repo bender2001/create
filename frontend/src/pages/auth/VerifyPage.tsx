@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { VERIFY_PHONE } from '../../graphql/mutations/verifyPhone';
+import * as S from './VerifyPage.styles';
 
 interface VerifyFormData {
   code: string;
@@ -70,14 +71,14 @@ export const VerifyPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '100px auto', padding: '20px' }}>
-      <h1>Verify Phone Number</h1>
-      <p>Enter the 6-digit code sent to {phoneNumber}</p>
+    <S.Container>
+      <S.Title>Verify Phone Number</S.Title>
+      <S.Subtitle>Enter the 6-digit code sent to {phoneNumber}</S.Subtitle>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div style={{ marginBottom: '20px' }}>
-          <label htmlFor="code">Verification Code</label>
-          <input
+      <S.Form onSubmit={handleSubmit(onSubmit)}>
+        <S.FormGroup>
+          <S.Label htmlFor="code">Verification Code</S.Label>
+          <S.CodeInput
             id="code"
             type="text"
             placeholder="123456"
@@ -89,63 +90,27 @@ export const VerifyPage: React.FC = () => {
                 message: 'Code must be 6 digits',
               },
             })}
-            style={{
-              width: '100%',
-              padding: '10px',
-              fontSize: '24px',
-              textAlign: 'center',
-              letterSpacing: '8px',
-              border: '1px solid #ccc',
-              borderRadius: '4px',
-            }}
           />
           {errors.code && (
-            <span style={{ color: 'red', fontSize: '14px' }}>
-              {errors.code.message}
-            </span>
+            <S.ErrorText>{errors.code.message}</S.ErrorText>
           )}
-        </div>
+        </S.FormGroup>
 
         {errorMessage && (
-          <div style={{ color: 'red', marginBottom: '20px' }}>
-            {errorMessage}
-          </div>
+          <S.ErrorMessage>{errorMessage}</S.ErrorMessage>
         )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          style={{
-            width: '100%',
-            padding: '12px',
-            fontSize: '16px',
-            backgroundColor: loading ? '#ccc' : '#0088cc',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: loading ? 'not-allowed' : 'pointer',
-          }}
-        >
+        <S.SubmitButton type="submit" disabled={loading} $disabled={loading}>
           {loading ? 'Verifying...' : 'Verify'}
-        </button>
+        </S.SubmitButton>
 
-        <button
+        <S.SecondaryButton
           type="button"
           onClick={() => navigate('/register')}
-          style={{
-            width: '100%',
-            padding: '12px',
-            marginTop: '10px',
-            fontSize: '14px',
-            backgroundColor: 'transparent',
-            color: '#0088cc',
-            border: 'none',
-            cursor: 'pointer',
-          }}
         >
           Resend Code
-        </button>
-      </form>
-    </div>
+        </S.SecondaryButton>
+      </S.Form>
+    </S.Container>
   );
 };
