@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Clone - Component Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #000;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #707579;
+            margin-bottom: 24px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2AABEE;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #707579;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .category-header {
+            border-bottom: 2px solid #2AABEE;
+            padding-bottom: 16px;
+            margin-bottom: 32px;
+        }
+
+        .category-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .category-description {
+            font-size: 14px;
+            color: #707579;
+        }
+
+        .component-section {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #E8E8E8;
+        }
+
+        .component-section:last-child {
+            border-bottom: none;
+        }
+
+        .component-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .component-description {
+            font-size: 14px;
+            color: #707579;
+            margin-bottom: 16px;
+        }
+
+        .component-variants {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .variant-label {
+            font-size: 12px;
+            color: #707579;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #2AABEE;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #229ED9;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #2AABEE;
+            border: 1px solid #2AABEE;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(42, 171, 238, 0.08);
+        }
+
+        .btn-tertiary {
+            background: transparent;
+            color: #2AABEE;
+            border: none;
+        }
+
+        .btn-tertiary:hover {
+            background: rgba(42, 171, 238, 0.08);
+        }
+
+        .btn-destructive {
+            background: #E53935;
+            color: white;
+        }
+
+        .btn-destructive:hover {
+            background: #D32F2F;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn-loading::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid white;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #707579;
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: #F4F4F5;
+        }
+
+        /* Inputs */
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+            max-width: 400px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px 12px 8px;
+            border: 1px solid #DADCE0;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            border-color: #2AABEE;
+        }
+
+        .input-field.error {
+            border-color: #E53935;
+        }
+
+        .input-field.success {
+            border-color: #4DCD5E;
+        }
+
+        .input-label {
+            position: absolute;
+            left: 12px;
+            top: 16px;
+            color: #707579;
+            font-size: 15px;
+            transition: all 0.2s;
+            pointer-events: none;
+        }
+
+        .input-field:focus + .input-label,
+        .input-field:not(:placeholder-shown) + .input-label {
+            top: 6px;
+            font-size: 11px;
+            color: #2AABEE;
+        }
+
+        .input-field.error:focus + .input-label {
+            color: #E53935;
+        }
+
+        .input-help {
+            font-size: 12px;
+            color: #707579;
+            margin-top: 4px;
+        }
+
+        .input-error {
+            font-size: 12px;
+            color: #E53935;
+            margin-top: 4px;
+        }
+
+        /* Avatar */
+        .avatar {
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2AABEE, #6EC9F2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .avatar-small {
+            width: 28px;
+            height: 28px;
+            font-size: 12px;
+        }
+
+        .avatar-medium {
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+
+        .avatar-large {
+            width: 64px;
+            height: 64px;
+            font-size: 24px;
+        }
+
+        .avatar-xlarge {
+            width: 120px;
+            height: 120px;
+            font-size: 48px;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            background: #4DCD5E;
+            color: white;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            padding: 0;
+            border-radius: 50%;
+            background: #E53935;
+        }
+
+        .badge-online {
+            background: #4DCD5E;
+        }
+
+        .badge-offline {
+            background: #AAAAAA;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.24);
+            position: relative;
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-right: 32px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 50%;
+            color: #707579;
+        }
+
+        .modal-close:hover {
+            background: #F4F4F5;
+        }
+
+        .modal-content {
+            color: #707579;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        /* Toast */
+        .toast {
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: inline-block;
+            margin: 8px;
+        }
+
+        .toast-success {
+            background: #4DCD5E;
+        }
+
+        .toast-error {
+            background: #E53935;
+        }
+
+        .toast-warning {
+            background: #FF9800;
+        }
+
+        .toast-info {
+            background: #2AABEE;
+        }
+
+        /* Message Bubble */
+        .message-bubble {
+            padding: 8px 12px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: 8px 0;
+            display: inline-block;
+        }
+
+        .message-outgoing {
+            background: #EEFFDE;
+            border-bottom-right-radius: 4px;
+            margin-left: auto;
+            display: block;
+            text-align: right;
+        }
+
+        .message-incoming {
+            background: #FFFFFF;
+            border: 1px solid #E8E8E8;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .message-meta {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #707579;
+            justify-content: flex-end;
+        }
+
+        /* Chat List Item */
+        .chat-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #FFFFFF;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s;
+            margin-bottom: 8px;
+            max-width: 500px;
+        }
+
+        .chat-item:hover {
+            background: #F9F9F9;
+        }
+
+        .chat-item.active {
+            background: #2AABEE;
+            color: white;
+        }
+
+        .chat-item.active * {
+            color: white !important;
+        }
+
+        .chat-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .chat-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .chat-time {
+            font-size: 13px;
+            color: #707579;
+        }
+
+        .chat-preview {
+            font-size: 14px;
+            color: #707579;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            background: #F4F4F5;
+            border-radius: 12px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #707579;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        /* Spinner */
+        .spinner {
+            border: 2px solid #E8E8E8;
+            border-top-color: #2AABEE;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        .spinner-small {
+            width: 16px;
+            height: 16px;
+        }
+
+        .spinner-medium {
+            width: 24px;
+            height: 24px;
+        }
+
+        .spinner-large {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* Progress Bar */
+        .progress-linear {
+            width: 100%;
+            height: 4px;
+            background: #E8E8E8;
+            border-radius: 2px;
+            overflow: hidden;
+            max-width: 400px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2AABEE;
+            transition: width 0.3s;
+        }
+
+        .progress-circular {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Checkbox & Radio */
+        .checkbox-wrapper, .radio-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .checkbox, .radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #DADCE0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .checkbox {
+            border-radius: 4px;
+        }
+
+        .radio {
+            border-radius: 50%;
+        }
+
+        .checkbox:checked {
+            background: #2AABEE;
+            border-color: #2AABEE;
+        }
+
+        .radio:checked {
+            border-color: #2AABEE;
+            border-width: 6px;
+        }
+
+        /* Toggle */
+        .toggle {
+            width: 51px;
+            height: 31px;
+            background: #DADCE0;
+            border-radius: 16px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle.on {
+            background: #4DCD5E;
+        }
+
+        .toggle-thumb {
+            width: 27px;
+            height: 27px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle.on .toggle-thumb {
+            transform: translateX(20px);
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-trigger {
+            padding: 10px 16px;
+            background: white;
+            border: 1px solid #DADCE0;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: white;
+            border: 1px solid #DADCE0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            min-width: 200px;
+            display: none;
+            z-index: 100;
+        }
+
+        .dropdown.active .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background 0.15s;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: #F4F4F5;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        /* Tooltip */
+        .tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 8px;
+            padding: 6px 12px;
+            background: #000;
+            color: white;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -4px;
+            border: 4px solid transparent;
+            border-top-color: #000;
+        }
+
+        .tooltip-wrapper:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            max-width: 400px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-content {
+            font-size: 14px;
+            color: #707579;
+            line-height: 1.5;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: #E8E8E8;
+            margin: 20px 0;
+        }
+
+        .divider-vertical {
+            width: 1px;
+            height: 40px;
+            background: #E8E8E8;
+            display: inline-block;
+            margin: 0 16px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid #E8E8E8;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #707579;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #2AABEE;
+            border-bottom-color: #2AABEE;
+        }
+
+        .tab:hover:not(.active) {
+            color: #000;
+        }
+
+        /* Message Status */
+        .message-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            font-size: 14px;
+        }
+
+        .status-sent {
+            color: #707579;
+        }
+
+        .status-delivered {
+            color: #707579;
+        }
+
+        .status-read {
+            color: #4DCD5E;
+        }
+
+        .status-failed {
+            color: #E53935;
+        }
+
+        /* Voice Message Player */
+        .voice-player {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            background: #F4F4F5;
+            border-radius: 12px;
+            max-width: 300px;
+        }
+
+        .voice-play-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #2AABEE;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .waveform {
+            flex: 1;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .waveform-bar {
+            width: 3px;
+            background: #2AABEE;
+            border-radius: 2px;
+            transition: height 0.2s;
+        }
+
+        .voice-time {
+            font-size: 12px;
+            color: #707579;
+        }
+
+        /* File Preview */
+        .file-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #F4F4F5;
+            border-radius: 8px;
+            max-width: 400px;
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: #2AABEE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-size {
+            font-size: 12px;
+            color: #707579;
+        }
+
+        /* Search Input */
+        .search-wrapper {
+            position: relative;
+            max-width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border: 1px solid #DADCE0;
+            border-radius: 20px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #2AABEE;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #707579;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: #F4F4F5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #AAAAAA;
+        }
+
+        .empty-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .empty-description {
+            font-size: 14px;
+            color: #707579;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Context Menu */
+        .context-menu {
+            background: white;
+            border: 1px solid #DADCE0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            min-width: 180px;
+            padding: 4px 0;
+        }
+
+        .context-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .context-item:hover {
+            background: #F4F4F5;
+        }
+
+        .context-item.destructive {
+            color: #E53935;
+        }
+
+        .context-divider {
+            height: 1px;
+            background: #E8E8E8;
+            margin: 4px 0;
+        }
+
+        /* Example Grid */
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .example-box {
+            background: #F4F4F5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* Utilities */
+        .flex {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 16px;
+        }
+
+        .mb-3 {
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Telegram Clone Component Library</h1>
+            <p class="subtitle">Interactive showcase of all 45 custom components with states and variants</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Components</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Core Primitives</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Messaging-Specific</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Layout</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Advanced</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 1: Core Primitives -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-title">Core Primitives (15 Components)</div>
+                <div class="category-description">Foundational UI elements used throughout the application</div>
+            </div>
+
+            <!-- Button -->
+            <div class="component-section">
+                <div class="component-title">1. Button</div>
+                <div class="component-description">Primary user action triggers with multiple variants and states</div>
+                <div class="variant-label">Variants:</div>
+                <div class="component-variants">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-tertiary">Tertiary Button</button>
+                    <button class="btn btn-destructive">Destructive</button>
+                </div>
+                <div class="variant-label">States:</div>
+                <div class="component-variants">
+                    <button class="btn btn-primary" disabled>Disabled</button>
+                    <button class="btn btn-primary btn-loading">Loading</button>
+                    <button class="icon-btn" title="Icon Button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <div class="component-section">
+                <div class="component-title">2. Input</div>
+                <div class="component-description">Text entry fields with floating labels and validation states</div>
+                <div class="example-grid">
+                    <div>
+                        <div class="variant-label">Default State:</div>
+                        <div class="input-wrapper">
+                            <input type="text" class="input-field" placeholder=" " id="input1">
+                            <label class="input-label" for="input1">Username</label>
+                            <div class="input-help">Choose a unique username</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="variant-label">Error State:</div>
+                        <div class="input-wrapper">
+                            <input type="text" class="input-field error" placeholder=" " value="abc" id="input2">
+                            <label class="input-label" for="input2">Username</label>
+                            <div class="input-error">Username already taken</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="variant-label">Success State:</div>
+                        <div class="input-wrapper">
+                            <input type="text" class="input-field success" placeholder=" " value="bmad" id="input3">
+                            <label class="input-label" for="input3">Username</label>
+                            <div class="input-help" style="color: #4DCD5E;">✓ Username available</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avatar -->
+            <div class="component-section">
+                <div class="component-title">3. Avatar</div>
+                <div class="component-description">User, group, and channel profile images with fallback initials</div>
+                <div class="variant-label">Sizes:</div>
+                <div class="flex">
+                    <div style="text-align: center;">
+                        <div class="avatar avatar-small">JD</div>
+                        <div style="font-size: 11px; color: #707579; margin-top: 4px;">Small (28px)</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="avatar avatar-medium">JD</div>
+                        <div style="font-size: 11px; color: #707579; margin-top: 4px;">Medium (40px)</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="avatar avatar-large">JD</div>
+                        <div style="font-size: 11px; color: #707579; margin-top: 4px;">Large (64px)</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="avatar avatar-xlarge">JD</div>
+                        <div style="font-size: 11px; color: #707579; margin-top: 4px;">XLarge (120px)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badge -->
+            <div class="component-section">
+                <div class="component-title">4. Badge</div>
+                <div class="component-description">Counts and status indicators for notifications and presence</div>
+                <div class="variant-label">Variants:</div>
+                <div class="flex">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span>Unread messages</span>
+                        <span class="badge">5</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span>Large count</span>
+                        <span class="badge">128</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span>Notification dot</span>
+                        <span class="badge-dot"></span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span>Online</span>
+                        <span class="badge badge-online"></span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span>Offline</span>
+                        <span class="badge badge-offline"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="component-section">
+                <div class="component-title">5. Modal</div>
+                <div class="component-description">Overlay dialogs for focused interactions and confirmations</div>
+                <button class="btn btn-primary" onclick="document.getElementById('modal1').classList.add('active')">Show Modal Example</button>
+                <div class="modal-backdrop" id="modal1">
+                    <div class="modal">
+                        <button class="modal-close" onclick="document.getElementById('modal1').classList.remove('active')">×</button>
+                        <div class="modal-header">Delete Chat?</div>
+                        <div class="modal-content">
+                            Are you sure you want to delete this chat? This action cannot be undone.
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn btn-secondary" onclick="document.getElementById('modal1').classList.remove('active')">Cancel</button>
+                            <button class="btn btn-destructive">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dropdown -->
+            <div class="component-section">
+                <div class="component-title">6. Dropdown</div>
+                <div class="component-description">Menus and select inputs for options and actions</div>
+                <div class="dropdown" onclick="this.classList.toggle('active')">
+                    <div class="dropdown-trigger">
+                        <span>Select option</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </div>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item">Option 1</div>
+                        <div class="dropdown-item">Option 2</div>
+                        <div class="dropdown-item">Option 3</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkbox & Radio -->
+            <div class="component-section">
+                <div class="component-title">7. Checkbox & 8. Radio</div>
+                <div class="component-description">Selection controls for forms and settings</div>
+                <div class="example-grid">
+                    <div>
+                        <div class="variant-label">Checkboxes:</div>
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" checked>
+                            <span>Checked</span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox">
+                            <span>Unchecked</span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" disabled>
+                            <span>Disabled</span>
+                        </label>
+                    </div>
+                    <div>
+                        <div class="variant-label">Radio Buttons:</div>
+                        <label class="radio-wrapper">
+                            <input type="radio" class="radio" name="radio-example" checked>
+                            <span>Selected</span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <input type="radio" class="radio" name="radio-example">
+                            <span>Unselected</span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <input type="radio" class="radio" disabled>
+                            <span>Disabled</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toggle -->
+            <div class="component-section">
+                <div class="component-title">9. Toggle Switch</div>
+                <div class="component-description">iOS-style toggle for boolean settings</div>
+                <div class="flex">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span>Notifications</span>
+                        <div class="toggle on" onclick="this.classList.toggle('on')">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                        <span style="color: #707579; font-size: 13px;">On</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span>Auto-download</span>
+                        <div class="toggle" onclick="this.classList.toggle('on')">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                        <span style="color: #707579; font-size: 13px;">Off</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spinner -->
+            <div class="component-section">
+                <div class="component-title">11. Spinner</div>
+                <div class="component-description">Loading indicators for async operations</div>
+                <div class="variant-label">Sizes:</div>
+                <div class="flex">
+                    <div style="text-align: center;">
+                        <div class="spinner spinner-small"></div>
+                        <div style="font-size: 11px; color: #707579; margin-top: 8px;">Small (16px)</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="spinner spinner-medium"></div>
+                        <div style="font-size: 11px; color: #707579; margin-top: 8px;">Medium (24px)</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="spinner spinner-large"></div>
+                        <div style="font-size: 11px; color: #707579; margin-top: 8px;">Large (40px)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="component-section">
+                <div class="component-title">12. Progress Bar</div>
+                <div class="component-description">Visual progress indicators for uploads and downloads</div>
+                <div class="variant-label">Linear Progress:</div>
+                <div class="mb-2">
+                    <div class="progress-linear">
+                        <div class="progress-fill" style="width: 35%;"></div>
+                    </div>
+                    <div style="font-size: 12px; color: #707579; margin-top: 4px;">Uploading... 35%</div>
+                </div>
+                <div class="mb-2">
+                    <div class="progress-linear">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <div style="font-size: 12px; color: #707579; margin-top: 4px;">Processing... 75%</div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="component-section">
+                <div class="component-title">13. Divider</div>
+                <div class="component-description">Visual separation between sections</div>
+                <div class="flex" style="align-items: center;">
+                    <span>Content above</span>
+                    <div class="divider" style="flex: 1; margin: 0 20px;"></div>
+                    <span>Content below</span>
+                </div>
+                <div style="margin-top: 20px;">
+                    <span>Left</span>
+                    <div class="divider-vertical"></div>
+                    <span>Right</span>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="component-section">
+                <div class="component-title">14. Tabs</div>
+                <div class="component-description">Content switching between different views</div>
+                <div class="tabs">
+                    <button class="tab active">All</button>
+                    <button class="tab">Messages</button>
+                    <button class="tab">Contacts</button>
+                    <button class="tab">Channels</button>
+                </div>
+                <div style="padding: 20px; background: #F4F4F5; border-radius: 8px;">
+                    Tab content goes here
+                </div>
+            </div>
+
+            <!-- Toast -->
+            <div class="component-section">
+                <div class="component-title">15. Toast</div>
+                <div class="component-description">Temporary notification messages (auto-dismiss)</div>
+                <div class="variant-label">Types:</div>
+                <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+                    <div class="toast toast-success">✓ Message sent successfully</div>
+                    <div class="toast toast-error">✕ Failed to send message. Try again.</div>
+                    <div class="toast toast-warning">⚠ Storage almost full (90% used)</div>
+                    <div class="toast toast-info">ⓘ New update available</div>
+                </div>
+            </div>
+
+            <!-- Tooltip -->
+            <div class="component-section">
+                <div class="component-title">10. Tooltip</div>
+                <div class="component-description">Contextual help on hover (desktop)</div>
+                <div class="tooltip-wrapper">
+                    <button class="btn btn-primary">Hover me</button>
+                    <div class="tooltip">This is a helpful tooltip</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 2: Messaging-Specific -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-title">Messaging-Specific Components (12 Components)</div>
+                <div class="category-description">Specialized components for chat, messaging, and communication features</div>
+            </div>
+
+            <!-- Message Bubble -->
+            <div class="component-section">
+                <div class="component-title">1. MessageBubble</div>
+                <div class="component-description">Display message content with sender-specific styling</div>
+                <div class="variant-label">Outgoing (User's Messages):</div>
+                <div class="message-bubble message-outgoing">
+                    <div class="message-text">Hey! How's it going?</div>
+                    <div class="message-meta">
+                        <span>2:34 PM</span>
+                        <span style="color: #4DCD5E;">✓✓</span>
+                    </div>
+                </div>
+                <div class="variant-label">Incoming (Others' Messages):</div>
+                <div class="message-bubble message-incoming">
+                    <div class="message-text">Great! Working on the telegram clone.</div>
+                    <div class="message-meta">
+                        <span>2:35 PM</span>
+                    </div>
+                </div>
+                <div class="variant-label">Edited Message:</div>
+                <div class="message-bubble message-outgoing">
+                    <div class="message-text">Updated message text <span style="font-size: 11px; font-style: italic; color: #707579;">edited</span></div>
+                    <div class="message-meta">
+                        <span>2:36 PM</span>
+                        <span style="color: #4DCD5E;">✓✓</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat List Item -->
+            <div class="component-section">
+                <div class="component-title">2. ChatListItem</div>
+                <div class="component-description">Conversation preview in chat list with metadata</div>
+                <div class="chat-item">
+                    <div class="avatar avatar-medium">JD</div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <span class="chat-name">John Doe</span>
+                            <span class="chat-time">2:34 PM</span>
+                        </div>
+                        <div class="chat-preview">
+                            <span style="color: #4DCD5E;">✓✓</span>
+                            Hey! How's the project going?
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-item active">
+                    <div class="avatar avatar-medium">PR</div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <span class="chat-name">Project Team</span>
+                            <span class="chat-time">1:20 PM</span>
+                        </div>
+                        <div class="chat-preview">
+                            Alice: Meeting at 3 PM today
+                            <span class="badge" style="margin-left: auto;">3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="component-section">
+                <div class="component-title">5. TypingIndicator</div>
+                <div class="component-description">Animated indicator showing active typing</div>
+                <div class="typing-indicator">
+                    <span style="margin-right: 8px; color: #707579;">John is typing</span>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <!-- Message Status -->
+            <div class="component-section">
+                <div class="component-title">6. MessageStatus</div>
+                <div class="component-description">Delivery and read confirmation indicators</div>
+                <div class="flex">
+                    <div class="message-status status-sent">
+                        <span>Sent</span>
+                        <span>✓</span>
+                    </div>
+                    <div class="message-status status-delivered">
+                        <span>Delivered</span>
+                        <span>✓✓</span>
+                    </div>
+                    <div class="message-status status-read">
+                        <span>Read</span>
+                        <span>✓✓</span>
+                    </div>
+                    <div class="message-status status-failed">
+                        <span>Failed</span>
+                        <span>✕</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Message Player -->
+            <div class="component-section">
+                <div class="component-title">8. VoiceMessagePlayer</div>
+                <div class="component-description">Audio playback with waveform visualization</div>
+                <div class="voice-player">
+                    <button class="voice-play-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                    </button>
+                    <div class="waveform">
+                        <div class="waveform-bar" style="height: 8px;"></div>
+                        <div class="waveform-bar" style="height: 16px;"></div>
+                        <div class="waveform-bar" style="height: 12px;"></div>
+                        <div class="waveform-bar" style="height: 20px;"></div>
+                        <div class="waveform-bar" style="height: 14px;"></div>
+                        <div class="waveform-bar" style="height: 18px;"></div>
+                        <div class="waveform-bar" style="height: 10px;"></div>
+                        <div class="waveform-bar" style="height: 16px;"></div>
+                        <div class="waveform-bar" style="height: 12px;"></div>
+                        <div class="waveform-bar" style="height: 8px;"></div>
+                    </div>
+                    <span class="voice-time">0:45</span>
+                </div>
+            </div>
+
+            <!-- File Preview -->
+            <div class="component-section">
+                <div class="component-title">9. FilePreview</div>
+                <div class="component-description">Document message display with download capability</div>
+                <div class="file-preview">
+                    <div class="file-icon">PDF</div>
+                    <div class="file-info">
+                        <div class="file-name">Project_Documentation.pdf</div>
+                        <div class="file-size">2.4 MB</div>
+                    </div>
+                    <button class="icon-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reply Preview -->
+            <div class="component-section">
+                <div class="component-title">10. ReplyPreview</div>
+                <div class="component-description">Shows message being replied to</div>
+                <div style="padding: 12px; background: #F4F4F5; border-left: 3px solid #2AABEE; border-radius: 8px; max-width: 400px;">
+                    <div style="font-size: 13px; font-weight: 600; color: #2AABEE; margin-bottom: 4px;">Replying to John Doe</div>
+                    <div style="font-size: 14px; color: #707579;">Hey! How's the project going?</div>
+                </div>
+            </div>
+
+            <!-- Edited Indicator -->
+            <div class="component-section">
+                <div class="component-title">12. EditedIndicator</div>
+                <div class="component-description">Shows message was edited</div>
+                <div class="message-bubble message-outgoing">
+                    <div class="message-text">Updated content <span style="font-size: 11px; font-style: italic; color: #707579;">edited</span></div>
+                    <div class="message-meta">
+                        <span>2:40 PM</span>
+                        <span style="color: #4DCD5E;">✓✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 3: Layout Components -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-title">Layout Components (8 Components)</div>
+                <div class="category-description">Structural components for app organization - see full mockups in ux-design-directions.html</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div class="card">
+                    <div class="card-title">ThreeColumnLayout</div>
+                    <div class="card-content">Desktop: 320px chat list | flex messages | 320px info</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">TwoColumnLayout</div>
+                    <div class="card-content">Tablet: Chat list + messages, info slides over</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">MobileLayout</div>
+                    <div class="card-content">Mobile: Single column with bottom navigation</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">NavigationBar</div>
+                    <div class="card-content">Top bar with back, title, action buttons</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">BottomNavigation</div>
+                    <div class="card-content">Mobile: 4 tabs (Chats, Contacts, Calls, Settings)</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Sidebar</div>
+                    <div class="card-content">Chat list panel with search and filters</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">InfoPanel</div>
+                    <div class="card-content">Profile/group info with settings</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Header</div>
+                    <div class="card-content">Context-aware headers for each view</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 4: Advanced Components -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-title">Advanced Components (10 Components)</div>
+                <div class="category-description">Complex, performance-optimized components for rich functionality</div>
+            </div>
+
+            <!-- Search -->
+            <div class="component-section">
+                <div class="component-title">8. SearchResults</div>
+                <div class="component-description">Global search with instant results and filtering</div>
+                <div class="search-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Search messages, contacts, channels...">
+                </div>
+            </div>
+
+            <!-- Context Menu -->
+            <div class="component-section">
+                <div class="component-title">9. ContextMenu</div>
+                <div class="component-description">Right-click (desktop) or long-press (mobile) action menus</div>
+                <div class="context-menu" style="position: relative; display: inline-block;">
+                    <div class="context-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        <span>Edit</span>
+                    </div>
+                    <div class="context-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8A5 5 0 106 8v1H4a2 2 0 00-2 2v8a2 2 0 002 2h16a2 2 0 002-2v-8a2 2 0 00-2-2h-2V8z"/>
+                        </svg>
+                        <span>Reply</span>
+                    </div>
+                    <div class="context-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
+                        </svg>
+                        <span>Forward</span>
+                    </div>
+                    <div class="context-divider"></div>
+                    <div class="context-item destructive">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                        </svg>
+                        <span>Delete</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="component-section">
+                <div class="component-title">10. EmptyState</div>
+                <div class="component-description">Placeholder for no content scenarios</div>
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                        </svg>
+                    </div>
+                    <div class="empty-title">No Messages Yet</div>
+                    <div class="empty-description">Start a conversation by sending your first message</div>
+                    <button class="btn btn-primary">New Message</button>
+                </div>
+            </div>
+
+            <!-- Virtualized List Info -->
+            <div class="component-section">
+                <div class="component-title">1. VirtualizedMessageList</div>
+                <div class="component-description">Performance-optimized list for 50K+ messages using react-window</div>
+                <div class="card">
+                    <div class="card-title">Performance Specs</div>
+                    <div class="card-content">
+                        <div style="margin-bottom: 8px;">• Only renders visible messages + 10 message buffer</div>
+                        <div style="margin-bottom: 8px;">• Average message height: 30px (dynamic sizing supported)</div>
+                        <div style="margin-bottom: 8px;">• Smooth 60fps scrolling through unlimited messages</div>
+                        <div>• Memory efficient: ~500 DOM nodes max regardless of total count</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Uploader -->
+            <div class="component-section">
+                <div class="component-title">3. FileUploader</div>
+                <div class="component-description">Handles 2GB file uploads with chunking and resume capability</div>
+                <div class="card">
+                    <div class="card-title">Uploading large_video.mp4</div>
+                    <div class="card-content">
+                        <div class="progress-linear" style="margin-bottom: 8px;">
+                            <div class="progress-fill" style="width: 45%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #707579;">
+                            <span>45% complete (900 MB / 2.0 GB)</span>
+                            <span>~2 minutes remaining</span>
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <button class="btn btn-secondary" style="padding: 6px 16px; font-size: 13px;">Pause</button>
+                            <button class="btn btn-destructive" style="padding: 6px 16px; font-size: 13px; margin-left: 8px;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date Time Picker -->
+            <div class="component-section">
+                <div class="component-title">7. DateTimePicker</div>
+                <div class="component-description">Schedule posts with calendar and time selection</div>
+                <div class="card">
+                    <div class="card-title">Schedule Post</div>
+                    <div class="card-content">
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-size: 13px; color: #707579; margin-bottom: 8px;">Date:</div>
+                            <div style="padding: 10px 16px; background: #F4F4F5; border-radius: 8px; cursor: pointer;">
+                                Tomorrow, Jan 5
+                            </div>
+                        </div>
+                        <div>
+                            <div style="font-size: 13px; color: #707579; margin-bottom: 8px;">Time:</div>
+                            <div style="padding: 10px 16px; background: #F4F4F5; border-radius: 8px; cursor: pointer;">
+                                9:00 AM
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Design Tokens Reference -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-title">Implementation Reference</div>
+                <div class="category-description">Quick reference for developers</div>
+            </div>
+
+            <div class="card" style="max-width: 100%;">
+                <div class="card-title">Key Specifications</div>
+                <div class="card-content">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 16px;">
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 8px; color: #000;">Colors</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Primary: #2AABEE</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Success: #4DCD5E</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Error: #E53935</div>
+                            <div style="font-size: 13px;">Warning: #FF9800</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 8px; color: #000;">Typography</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Body: 15px / 400</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">H2: 20px / 600</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Small: 13px / 400</div>
+                            <div style="font-size: 13px;">Tiny: 11px / 400</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 8px; color: #000;">Spacing</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Base: 4px</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">sm: 8px, md: 12px</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">lg: 16px, xl: 20px</div>
+                            <div style="font-size: 13px;">xxl: 24px, xxxl: 32px</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 8px; color: #000;">Border Radius</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Messages: 12px</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Buttons: 8px</div>
+                            <div style="font-size: 13px; margin-bottom: 4px;">Avatars: 50%</div>
+                            <div style="font-size: 13px;">Media: 4px</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; padding: 20px; background: #E3F2FD; border-left: 4px solid #2AABEE; border-radius: 8px;">
+                <div style="font-weight: 600; margin-bottom: 8px; color: #1565C0;">📚 Additional Resources</div>
+                <div style="font-size: 14px; color: #1565C0; line-height: 1.6;">
+                    • Full UX Specification: <strong>ux-design-specification.md</strong><br>
+                    • Color System Explorer: <strong>ux-color-themes.html</strong><br>
+                    • Screen Mockups: <strong>ux-design-directions.html</strong><br>
+                    • Component Implementation: See Epic 5.12 in epics.md
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab switching example
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Clone - Color Theme System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #707579;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .theme-section {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .theme-header {
+            margin-bottom: 24px;
+        }
+
+        .theme-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .theme-description {
+            font-size: 15px;
+            color: #707579;
+            margin-bottom: 16px;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .color-swatch {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #E8E8E8;
+        }
+
+        .color-preview {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .color-info {
+            padding: 12px;
+            background: #FAFAFA;
+        }
+
+        .color-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #000;
+        }
+
+        .color-hex {
+            font-size: 12px;
+            font-family: monospace;
+            color: #707579;
+            margin-bottom: 4px;
+        }
+
+        .color-usage {
+            font-size: 11px;
+            color: #AAAAAA;
+        }
+
+        .component-showcase {
+            background: #F4F4F5;
+            padding: 24px;
+            border-radius: 8px;
+        }
+
+        .showcase-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .component-row {
+            margin-bottom: 24px;
+        }
+
+        .component-label {
+            font-size: 13px;
+            color: #707579;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #2AABEE;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #229ED9;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #2AABEE;
+            border: 1px solid #2AABEE;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(42, 171, 238, 0.08);
+        }
+
+        .btn-destructive {
+            background: #E53935;
+            color: white;
+        }
+
+        .btn-destructive:hover {
+            background: #D32F2F;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .input-example {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 16px;
+            border: 1px solid #DADCE0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-example:focus {
+            border-color: #2AABEE;
+        }
+
+        .input-example.error {
+            border-color: #E53935;
+        }
+
+        .card-example {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            max-width: 400px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            max-width: 400px;
+            margin-bottom: 12px;
+        }
+
+        .alert-success {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border-left: 4px solid #4DCD5E;
+        }
+
+        .alert-error {
+            background: #FFEBEE;
+            color: #C62828;
+            border-left: 4px solid #E53935;
+        }
+
+        .alert-warning {
+            background: #FFF3E0;
+            color: #E65100;
+            border-left: 4px solid #FF9800;
+        }
+
+        .alert-info {
+            background: #E3F2FD;
+            color: #1565C0;
+            border-left: 4px solid #2AABEE;
+        }
+
+        .message-bubble-example {
+            padding: 10px 14px;
+            border-radius: 12px;
+            max-width: 300px;
+            margin-bottom: 12px;
+        }
+
+        .bubble-outgoing {
+            background: #EEFFDE;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bubble-incoming {
+            background: #FFFFFF;
+            border: 1px solid #E8E8E8;
+            border-bottom-left-radius: 4px;
+        }
+
+        .dark-mode-section {
+            background: #212121;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+        }
+
+        .dark-mode-section * {
+            color: #FFFFFF;
+        }
+
+        .dark-mode-section .color-preview {
+            border: 1px solid #353535;
+        }
+
+        .dark-mode-section .component-showcase {
+            background: #181818;
+        }
+
+        .dark-mode-section .card-example {
+            background: #2B2B2B;
+            border: 1px solid #353535;
+        }
+
+        .dark-mode-section .input-example {
+            background: #2B2B2B;
+            border-color: #353535;
+            color: #FFFFFF;
+        }
+
+        .dark-mode-section .bubble-outgoing {
+            background: #2B5278;
+        }
+
+        .dark-mode-section .bubble-incoming {
+            background: #182533;
+            border-color: #353535;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Telegram Clone Color System</h1>
+        <p class="subtitle">Complete color palette with usage examples and component previews</p>
+
+        <!-- Light Mode Theme -->
+        <div class="theme-section">
+            <div class="theme-header">
+                <div class="theme-title">Light Mode (Default)</div>
+                <div class="theme-description">Telegram's classic light theme - clean, professional, and highly readable</div>
+            </div>
+
+            <div class="color-grid">
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #2AABEE;">Primary</div>
+                    <div class="color-info">
+                        <div class="color-name">Telegram Blue</div>
+                        <div class="color-hex">#2AABEE</div>
+                        <div class="color-usage">Primary actions, links, active states</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #229ED9;">Hover</div>
+                    <div class="color-info">
+                        <div class="color-name">Dark Blue</div>
+                        <div class="color-hex">#229ED9</div>
+                        <div class="color-usage">Hover states, pressed states</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #6EC9F2;">Accent</div>
+                    <div class="color-info">
+                        <div class="color-name">Light Blue</div>
+                        <div class="color-hex">#6EC9F2</div>
+                        <div class="color-usage">Backgrounds, subtle highlights</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #4DCD5E;">Success</div>
+                    <div class="color-info">
+                        <div class="color-name">Success Green</div>
+                        <div class="color-hex">#4DCD5E</div>
+                        <div class="color-usage">Online status, success messages, read receipts</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #E53935;">Error</div>
+                    <div class="color-info">
+                        <div class="color-name">Error Red</div>
+                        <div class="color-hex">#E53935</div>
+                        <div class="color-usage">Error states, delete actions, warnings</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #FF9800;">Warning</div>
+                    <div class="color-info">
+                        <div class="color-name">Warning Orange</div>
+                        <div class="color-hex">#FF9800</div>
+                        <div class="color-usage">Alert states, important notices</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #FFFFFF; color: #000; border: 1px solid #E8E8E8;">White</div>
+                    <div class="color-info">
+                        <div class="color-name">Background Primary</div>
+                        <div class="color-hex">#FFFFFF</div>
+                        <div class="color-usage">Main background, cards, surfaces</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #F4F4F5; color: #000;">Gray 100</div>
+                    <div class="color-info">
+                        <div class="color-name">Background Secondary</div>
+                        <div class="color-hex">#F4F4F5</div>
+                        <div class="color-usage">Chat list bg, secondary surfaces</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #EEFFDE; color: #000;">Green Tint</div>
+                    <div class="color-info">
+                        <div class="color-name">Outgoing Message</div>
+                        <div class="color-hex">#EEFFDE</div>
+                        <div class="color-usage">Message bubbles sent by user</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #707579; color: white;">Gray</div>
+                    <div class="color-info">
+                        <div class="color-name">Text Secondary</div>
+                        <div class="color-hex">#707579</div>
+                        <div class="color-usage">Timestamps, captions, secondary info</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #DADCE0; color: #000;">Border</div>
+                    <div class="color-info">
+                        <div class="color-name">Border Color</div>
+                        <div class="color-hex">#DADCE0</div>
+                        <div class="color-usage">Dividers, borders, separators</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #000000;">Black</div>
+                    <div class="color-info">
+                        <div class="color-name">Text Primary</div>
+                        <div class="color-hex">#000000</div>
+                        <div class="color-usage">Main content, headings, messages</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-showcase">
+                <div class="showcase-title">Component Examples (Light Mode)</div>
+
+                <div class="component-row">
+                    <div class="component-label">Buttons</div>
+                    <div class="button-group">
+                        <button class="btn btn-primary">Primary Button</button>
+                        <button class="btn btn-secondary">Secondary Button</button>
+                        <button class="btn btn-destructive">Delete</button>
+                        <button class="btn btn-primary" disabled>Disabled</button>
+                    </div>
+                </div>
+
+                <div class="component-row">
+                    <div class="component-label">Input Fields</div>
+                    <input type="text" class="input-example" placeholder="Enter message...">
+                    <br><br>
+                    <input type="text" class="input-example error" placeholder="Error state" value="Invalid input">
+                </div>
+
+                <div class="component-row">
+                    <div class="component-label">Alerts & Notifications</div>
+                    <div class="alert alert-success">✓ Message sent successfully</div>
+                    <div class="alert alert-error">✕ Failed to send message. Try again.</div>
+                    <div class="alert alert-warning">⚠ Storage almost full (90% used)</div>
+                    <div class="alert alert-info">ⓘ New update available</div>
+                </div>
+
+                <div class="component-row">
+                    <div class="component-label">Message Bubbles</div>
+                    <div class="message-bubble-example bubble-outgoing">
+                        <div style="font-size: 15px; color: #000;">Hey! This is my message.</div>
+                        <div style="font-size: 12px; color: #707579; margin-top: 4px; text-align: right;">2:34 PM <span style="color: #4DCD5E;">✓✓</span></div>
+                    </div>
+                    <div class="message-bubble-example bubble-incoming">
+                        <div style="font-size: 15px; color: #000;">And this is the reply!</div>
+                        <div style="font-size: 12px; color: #707579; margin-top: 4px;">2:35 PM</div>
+                    </div>
+                </div>
+
+                <div class="component-row">
+                    <div class="component-label">Card Example</div>
+                    <div class="card-example">
+                        <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Card Title</div>
+                        <div style="font-size: 14px; color: #707579; line-height: 1.5;">
+                            This is a card component with proper spacing and shadows. Used for settings panels, info displays, and content organization.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dark Mode Theme -->
+        <div class="dark-mode-section">
+            <div class="theme-header">
+                <div class="theme-title">Dark Mode</div>
+                <div class="theme-description" style="color: #AAAAAA;">Telegram's dark theme for comfortable night-time usage and battery saving</div>
+            </div>
+
+            <div class="color-grid">
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #2AABEE;">Primary</div>
+                    <div class="color-info" style="background: #2B2B2B; border-top: 1px solid #353535;">
+                        <div class="color-name" style="color: #FFFFFF;">Telegram Blue</div>
+                        <div class="color-hex" style="color: #AAAAAA;">#2AABEE</div>
+                        <div class="color-usage" style="color: #707579;">Same in dark mode</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #212121;">Background</div>
+                    <div class="color-info" style="background: #2B2B2B; border-top: 1px solid #353535;">
+                        <div class="color-name" style="color: #FFFFFF;">Background Primary</div>
+                        <div class="color-hex" style="color: #AAAAAA;">#212121</div>
+                        <div class="color-usage" style="color: #707579;">Main dark background</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #181818;">Dark Gray</div>
+                    <div class="color-info" style="background: #2B2B2B; border-top: 1px solid #353535;">
+                        <div class="color-name" style="color: #FFFFFF;">Background Secondary</div>
+                        <div class="color-hex" style="color: #AAAAAA;">#181818</div>
+                        <div class="color-usage" style="color: #707579;">Chat list background</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #2B5278;">Blue Dark</div>
+                    <div class="color-info" style="background: #2B2B2B; border-top: 1px solid #353535;">
+                        <div class="color-name" style="color: #FFFFFF;">Outgoing Message Dark</div>
+                        <div class="color-hex" style="color: #AAAAAA;">#2B5278</div>
+                        <div class="color-usage" style="color: #707579;">User messages in dark mode</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #182533;">Navy Dark</div>
+                    <div class="color-info" style="background: #2B2B2B; border-top: 1px solid #353535;">
+                        <div class="color-name" style="color: #FFFFFF;">Incoming Message Dark</div>
+                        <div class="color-hex" style="color: #AAAAAA;">#182533</div>
+                        <div class="color-usage" style="color: #707579;">Received messages in dark</div>
+                    </div>
+                </div>
+
+                <div class="color-swatch">
+                    <div class="color-preview" style="background: #353535;">Border</div>
+                    <div class="color-info" style="background: #2B2B2B; border-top: 1px solid #353535;">
+                        <div class="color-name" style="color: #FFFFFF;">Border Dark</div>
+                        <div class="color-hex" style="color: #AAAAAA;">#353535</div>
+                        <div class="color-usage" style="color: #707579;">Borders, dividers in dark</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-showcase">
+                <div class="showcase-title">Component Examples (Dark Mode)</div>
+
+                <div class="component-row">
+                    <div class="component-label" style="color: #AAAAAA;">Buttons</div>
+                    <div class="button-group">
+                        <button class="btn btn-primary">Primary Button</button>
+                        <button class="btn btn-secondary">Secondary Button</button>
+                        <button class="btn btn-destructive">Delete</button>
+                    </div>
+                </div>
+
+                <div class="component-row">
+                    <div class="component-label" style="color: #AAAAAA;">Input Fields</div>
+                    <input type="text" class="input-example" placeholder="Enter message..." style="background: #2B2B2B; border-color: #353535; color: #FFFFFF;">
+                </div>
+
+                <div class="component-row">
+                    <div class="component-label" style="color: #AAAAAA;">Message Bubbles (Dark)</div>
+                    <div class="message-bubble-example bubble-outgoing">
+                        <div style="font-size: 15px; color: #FFFFFF;">My message in dark mode</div>
+                        <div style="font-size: 12px; color: #AAAAAA; margin-top: 4px; text-align: right;">2:34 PM <span style="color: #4DCD5E;">✓✓</span></div>
+                    </div>
+                    <div class="message-bubble-example bubble-incoming">
+                        <div style="font-size: 15px; color: #FFFFFF;">Reply in dark mode</div>
+                        <div style="font-size: 12px; color: #AAAAAA; margin-top: 4px;">2:35 PM</div>
+                    </div>
+                </div>
+
+                <div class="component-row">
+                    <div class="component-label" style="color: #AAAAAA;">Card Example</div>
+                    <div class="card-example">
+                        <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px; color: #FFFFFF;">Card in Dark Mode</div>
+                        <div style="font-size: 14px; color: #AAAAAA; line-height: 1.5;">
+                            Cards in dark mode use elevated surfaces (#2B2B2B) with subtle borders to create depth while maintaining readability.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Usage Guidelines -->
+        <div class="theme-section">
+            <div class="theme-header">
+                <div class="theme-title">Color Usage Guidelines</div>
+                <div class="theme-description">Semantic color application for consistent user experience</div>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #F4F4F5; text-align: left;">
+                        <th style="padding: 12px; font-size: 14px; font-weight: 600;">Color</th>
+                        <th style="padding: 12px; font-size: 14px; font-weight: 600;">Usage Context</th>
+                        <th style="padding: 12px; font-size: 14px; font-weight: 600;">Examples</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #F4F4F5;">
+                        <td style="padding: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 24px; height: 24px; background: #2AABEE; border-radius: 4px;"></div>
+                                Telegram Blue
+                            </div>
+                        </td>
+                        <td style="padding: 12px; color: #707579;">Primary actions, CTAs, active states, links</td>
+                        <td style="padding: 12px; font-size: 13px; color: #707579;">Send button, active chat, links, subscribe button</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #F4F4F5;">
+                        <td style="padding: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 24px; height: 24px; background: #4DCD5E; border-radius: 4px;"></div>
+                                Success Green
+                            </div>
+                        </td>
+                        <td style="padding: 12px; color: #707579;">Success feedback, online status, delivery confirmation</td>
+                        <td style="padding: 12px; font-size: 13px; color: #707579;">✓✓ read receipts, "online" status, success toasts</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #F4F4F5;">
+                        <td style="padding: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 24px; height: 24px; background: #E53935; border-radius: 4px;"></div>
+                                Error Red
+                            </div>
+                        </td>
+                        <td style="padding: 12px; color: #707579;">Error states, destructive actions, failed operations</td>
+                        <td style="padding: 12px; font-size: 13px; color: #707579;">Delete button, error messages, failed send indicator</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #F4F4F5;">
+                        <td style="padding: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 24px; height: 24px; background: #EEFFDE; border-radius: 4px; border: 1px solid #E8E8E8;"></div>
+                                Light Green
+                            </div>
+                        </td>
+                        <td style="padding: 12px; color: #707579;">Outgoing message background</td>
+                        <td style="padding: 12px; font-size: 13px; color: #707579;">Messages sent by current user (light mode)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 24px; height: 24px; background: #707579; border-radius: 4px;"></div>
+                                Gray
+                            </div>
+                        </td>
+                        <td style="padding: 12px; color: #707579;">Secondary text, timestamps, metadata</td>
+                        <td style="padding: 12px; font-size: 13px; color: #707579;">Message timestamps, "last seen", member counts</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="theme-section">
+            <div class="theme-header">
+                <div class="theme-title">Design Tokens (For Implementation)</div>
+                <div class="theme-description">Copy-paste ready CSS variables for your styled-components theme</div>
+            </div>
+
+            <pre style="background: #2B2B2B; color: #4DCD5E; padding: 20px; border-radius: 8px; overflow-x: auto; font-family: monospace; font-size: 13px; line-height: 1.6;">
+// Telegram Clone Design Tokens
+export const theme = {
+  colors: {
+    // Primary
+    primary: '#2AABEE',
+    primaryHover: '#229ED9',
+    primaryLight: '#6EC9F2',
+
+    // Semantic
+    success: '#4DCD5E',
+    error: '#E53935',
+    warning: '#FF9800',
+    info: '#2AABEE',
+
+    // Light Mode
+    light: {
+      bgPrimary: '#FFFFFF',
+      bgSecondary: '#F4F4F5',
+      bgTertiary: '#E8E8E8',
+      surface: '#FFFFFF',
+      border: '#DADCE0',
+      textPrimary: '#000000',
+      textSecondary: '#707579',
+      textTertiary: '#AAAAAA',
+      messageOutgoing: '#EEFFDE',
+      messageIncoming: '#FFFFFF',
+    },
+
+    // Dark Mode
+    dark: {
+      bgPrimary: '#212121',
+      bgSecondary: '#181818',
+      bgTertiary: '#2B2B2B',
+      surface: '#1E1E1E',
+      border: '#353535',
+      textPrimary: '#FFFFFF',
+      textSecondary: '#AAAAAA',
+      messageOutgoing: '#2B5278',
+      messageIncoming: '#182533',
+    }
+  },
+
+  typography: {
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    h1: { size: '28px', weight: 700, lineHeight: 1.2 },
+    h2: { size: '20px', weight: 600, lineHeight: 1.3 },
+    h3: { size: '17px', weight: 600, lineHeight: 1.4 },
+    body: { size: '15px', weight: 400, lineHeight: 1.5 },
+    small: { size: '13px', weight: 400, lineHeight: 1.4 },
+    tiny: { size: '11px', weight: 400, lineHeight: 1.3 },
+  },
+
+  spacing: {
+    xs: '4px',
+    sm: '8px',
+    md: '12px',
+    lg: '16px',
+    xl: '20px',
+    xxl: '24px',
+    xxxl: '32px',
+    xxxxl: '48px',
+  },
+
+  borderRadius: {
+    message: '12px',
+    card: '8px',
+    button: '8px',
+    input: '8px',
+    avatar: '50%',
+    media: '4px',
+  },
+
+  shadows: {
+    sm: '0 1px 2px rgba(0,0,0,0.08)',
+    md: '0 2px 8px rgba(0,0,0,0.12)',
+    lg: '0 8px 16px rgba(0,0,0,0.16)',
+  },
+
+  breakpoints: {
+    mobile: '767px',
+    tablet: '1023px',
+    desktop: '1024px',
+    wide: '1440px',
+  }
+};
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

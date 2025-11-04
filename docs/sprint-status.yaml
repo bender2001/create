@@ -1,0 +1,135 @@
+# generated: 2025-11-04
+# project: telegram clone
+# project_key: create-app
+# tracking_system: file-system
+# story_location: {project-root}/docs/stories
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic exists in epic file but not contexted
+#   - contexted: Epic tech context created (required before drafting stories)
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - drafted: Story file created in stories folder
+#   - ready-for-dev: Draft approved and story context created
+#   - in-progress: Developer actively working on implementation
+#   - review: Under SM review (via code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - completed: Retrospective has been done
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epics should be 'contexted' before stories can be 'drafted'
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically drafts next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', SM reviews, then Dev moves to 'done'
+
+generated: 2025-11-04
+project: telegram clone
+project_key: create-app
+tracking_system: file-system
+story_location: "{project-root}/docs/stories"
+
+development_status:
+  # Epic 1: Project Foundation & Authentication
+  epic-1: contexted
+  1-1-project-repository-development-infrastructure: ready-for-dev
+  1-2-database-schema-migration-system: backlog
+  1-3-graphql-api-foundation-websocket-setup: backlog
+  1-4-phone-number-registration-sms-verification: backlog
+  1-5-username-system-profile-creation: backlog
+  1-6-contact-discovery-management: backlog
+  1-7-multi-device-session-management: backlog
+  1-8-two-factor-authentication-2fa: backlog
+  epic-1-retrospective: optional
+
+  # Epic 2: Core 1-on-1 Messaging
+  epic-2: backlog
+  2-1-message-entity-direct-chat-foundation: backlog
+  2-2-real-time-message-delivery-via-websocket: backlog
+  2-3-message-history-pagination: backlog
+  2-4-message-editing-deletion: backlog
+  2-5-read-receipts-message-status: backlog
+  2-6-typing-indicators: backlog
+  2-7-chat-list-conversations-overview: backlog
+  2-8-basic-image-sharing: backlog
+  2-9-file-sharing-documents-videos: backlog
+  2-10-voice-messages: backlog
+  epic-2-retrospective: optional
+
+  # Epic 3: Group Communications
+  epic-3: backlog
+  3-1-group-entity-creation: backlog
+  3-2-group-messaging: backlog
+  3-3-group-admin-controls: backlog
+  3-4-member-management-permissions: backlog
+  3-5-group-settings-privacy: backlog
+  3-6-group-invitations-join-links: backlog
+  3-7-group-notifications-mentions: backlog
+  3-8-group-media-gallery: backlog
+  epic-3-retrospective: optional
+
+  # Epic 4: Channels & Broadcasting
+  epic-4: backlog
+  4-1-channel-entity-creation: backlog
+  4-2-channel-posting-broadcasting: backlog
+  4-3-channel-subscription-management: backlog
+  4-4-post-scheduling: backlog
+  4-5-view-statistics-analytics: backlog
+  4-6-channel-discovery-search: backlog
+  epic-4-retrospective: optional
+
+  # Epic 5: Multi-Platform Clients
+  epic-5: backlog
+  5-1-responsive-web-application: backlog
+  5-2-desktop-application-electron-windows: backlog
+  5-3-desktop-application-macos-linux: backlog
+  5-4-mobile-application-foundation-react-native: backlog
+  5-5-ios-application: backlog
+  5-6-android-application: backlog
+  5-7-cross-platform-state-synchronization: backlog
+  5-8-offline-support-message-queue: backlog
+  5-9-performance-optimization: backlog
+  5-10-accessibility-features: backlog
+  5-11-app-store-play-store-deployment: backlog
+  5-12-design-system-component-library: backlog
+  epic-5-retrospective: optional
+
+  # Epic 6: Media & File Management
+  epic-6: backlog
+  6-1-object-storage-cdn-integration: backlog
+  6-2-image-processing-pipeline: backlog
+  6-3-video-processing-streaming: backlog
+  6-4-large-file-upload-up-to-2gb: backlog
+  6-5-document-preview: backlog
+  6-6-voice-message-enhancement: backlog
+  6-7-media-gallery-organization: backlog
+  6-8-storage-quota-management: backlog
+  epic-6-retrospective: optional
+
+  # Epic 7: Advanced Features & User Experience
+  epic-7: backlog
+  7-1-push-notifications-web: backlog
+  7-2-push-notifications-mobile: backlog
+  7-3-push-notifications-desktop: backlog
+  7-4-global-search: backlog
+  7-5-advanced-search-filters: backlog
+  7-6-per-chat-settings-customization: backlog
+  7-7-contact-management-blocking: backlog
+  7-8-device-session-management-advanced: backlog
+  epic-7-retrospective: optional
+
+  # Epic 8: Self-Hosting & Enterprise Capabilities
+  epic-8: backlog
+  8-1-self-hosting-deployment-package: backlog
+  8-2-admin-dashboard-foundation: backlog
+  8-3-user-management-admin: backlog
+  8-4-instance-configuration-interface: backlog
+  8-5-monitoring-metrics-alerts: backlog
+  8-6-documentation-support-resources: backlog
+  epic-8-retrospective: optional
