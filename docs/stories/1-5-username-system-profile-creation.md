@@ -1,6 +1,6 @@
 # Story 1.5: Username System & Profile Creation
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -235,8 +235,33 @@ Claude Sonnet 4.5 (claude-sonnet-4-5-20250929)
 
 ### Completion Notes List
 
-<!-- Will be populated after story completion -->
+- ✅ Users module created at backend/src/modules/users/
+- ✅ Dependencies installed: @aws-sdk/client-s3, sharp
+- ✅ setUsername mutation with alphanumeric + underscore validation (5-32 chars)
+- ✅ Username uniqueness check implemented
+- ✅ updateProfile mutation for displayName and bio
+- ✅ uploadProfilePhoto mutation with Sharp image processing (512x512, JPEG quality 85%)
+- ✅ S3 client configured for Cloudflare R2
+- ✅ getProfile, searchByUsername, checkUsernameAvailability queries implemented
+- ✅ UpdateProfileInput DTO created
+- ✅ UsersService with all business logic
+- ✅ UsersResolver with @UseGuards(JwtAuthGuard) for protected mutations
+- ✅ S3 environment variables configured
+- ✅ Backend build successful
+- ✅ Linting passed
+- ✅ Changes committed
+
+**Ready for:** Frontend profile UI will be added with other UI stories in later iterations
 
 ### File List
 
-<!-- Will be populated after story completion -->
+**Backend Created:**
+- `backend/src/modules/users/users.module.ts` - Users module
+- `backend/src/modules/users/users.service.ts` - Username, profile, photo upload logic
+- `backend/src/modules/users/users.resolver.ts` - GraphQL mutations and queries
+- `backend/src/modules/users/dto/update-profile.input.ts` - Profile update input DTO
+
+**Modified:**
+- `backend/src/app.module.ts` - Added UsersModule
+- `backend/.env` - Added S3 configuration
+- `backend/.env.example` - Added S3 configuration template

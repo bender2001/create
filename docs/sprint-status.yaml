@@ -42,8 +42,8 @@ development_status:
   1-2-database-schema-migration-system: review
   1-3-graphql-api-foundation-websocket-setup: review
   1-4-phone-number-registration-sms-verification: review
-  1-5-username-system-profile-creation: ready-for-dev
-  1-6-contact-discovery-management: backlog
+  1-5-username-system-profile-creation: review
+  1-6-contact-discovery-management: ready-for-dev
   1-7-multi-device-session-management: backlog
   1-8-two-factor-authentication-2fa: backlog
   epic-1-retrospective: optional

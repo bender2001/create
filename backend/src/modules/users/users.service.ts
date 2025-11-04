@@ -8,7 +8,9 @@ import { Repository } from 'typeorm';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { User } from '../../entities/user.entity';
+import { Contact } from '../../entities/contact.entity';
 import { UpdateProfileInput } from './dto/update-profile.input';
+import { In } from 'typeorm';
 
 @Injectable()
 export class UsersService {
@@ -17,6 +19,8 @@ export class UsersService {
   constructor(
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    @InjectRepository(Contact)
+    private contactRepository: Repository<Contact>,
   ) {
     // Initialize S3 client for profile photos
     this.s3Client = new S3Client({
@@ -132,5 +136,54 @@ export class UsersService {
   async checkUsernameAvailability(username: string): Promise<boolean> {
     const existing = await this.userRepository.findOne({ where: { username } });
     return !existing;
+  }
+
+  async syncContacts(userId: string, phoneNumbers: string[]): Promise<User[]> {
+    // Find registered users matching phone numbers
+    const matchedUsers = await this.userRepository.find({
+      where: { phoneNumber: In(phoneNumbers) },
+    });
+
+    // Create contact relationships (only for new contacts)
+    for (const matchedUser of matchedUsers) {
+      if (matchedUser.id !== userId) {
+        const existingContact = await this.contactRepository.findOne({
+          where: { userId, contactUserId: matchedUser.id },
+        });
+
+        if (!existingContact) {
+          const contact = this.contactRepository.create({
+            userId,
+            contactUserId: matchedUser.id,
+          });
+          await this.contactRepository.save(contact);
+        }
+      }
+    }
+
+    return matchedUsers;
+  }
+
+  async addContact(userId: string, contactUserId: string): Promise<boolean> {
+    const contact = this.contactRepository.create({
+      userId,
+      contactUserId,
+    });
+    await this.contactRepository.save(contact);
+    return true;
+  }
+
+  async removeContact(userId: string, contactUserId: string): Promise<boolean> {
+    await this.contactRepository.delete({ userId, contactUserId });
+    return true;
+  }
+
+  async getContacts(userId: string): Promise<User[]> {
+    const contacts = await this.contactRepository.find({
+      where: { userId },
+      relations: ['contactUser'],
+    });
+
+    return contacts.map((c) => c.contactUser);
   }
 }

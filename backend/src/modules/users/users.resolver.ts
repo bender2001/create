@@ -46,4 +46,38 @@ export class UsersResolver {
   ): Promise<boolean> {
     return this.usersService.checkUsernameAvailability(username);
   }
+
+  @Mutation(() => [User], { description: 'Sync contacts from phone' })
+  @UseGuards(JwtAuthGuard)
+  async syncContacts(
+    @Args({ name: 'phoneNumbers', type: () => [String] })
+    phoneNumbers: string[],
+    @CurrentUser() user: { userId: string },
+  ): Promise<User[]> {
+    return this.usersService.syncContacts(user.userId, phoneNumbers);
+  }
+
+  @Mutation(() => Boolean, { description: 'Add contact manually' })
+  @UseGuards(JwtAuthGuard)
+  async addContact(
+    @Args('userId') contactUserId: string,
+    @CurrentUser() user: { userId: string },
+  ): Promise<boolean> {
+    return this.usersService.addContact(user.userId, contactUserId);
+  }
+
+  @Mutation(() => Boolean, { description: 'Remove contact' })
+  @UseGuards(JwtAuthGuard)
+  async removeContact(
+    @Args('userId') contactUserId: string,
+    @CurrentUser() user: { userId: string },
+  ): Promise<boolean> {
+    return this.usersService.removeContact(user.userId, contactUserId);
+  }
+
+  @Query(() => [User], { description: 'Get user contacts' })
+  @UseGuards(JwtAuthGuard)
+  async getContacts(@CurrentUser() user: { userId: string }): Promise<User[]> {
+    return this.usersService.getContacts(user.userId);
+  }
 }
