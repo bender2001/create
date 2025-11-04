@@ -1,6 +1,6 @@
 # Story 1.6: Contact Discovery & Management
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -47,7 +47,13 @@ Claude Sonnet 4.5 (claude-sonnet-4-5-20250929)
 
 ### Completion Notes List
 
-<!-- Will be populated after implementation -->
+- ✅ syncContacts mutation implemented (finds registered users, creates Contact records)
+- ✅ addContact and removeContact mutations implemented
+- ✅ getContacts query with Contact entity relations
+- ✅ Privacy-preserving: only returns matched users, doesn't reveal non-users
+- ✅ Contact entity relationships working (userId ↔ contactUserId)
+- ✅ Backend build and lint successful
+- ✅ Changes committed
 
 ### File List
 

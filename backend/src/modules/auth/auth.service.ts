@@ -2,12 +2,15 @@ import {
   Injectable,
   BadRequestException,
   UnauthorizedException,
+  NotFoundException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Redis } from 'ioredis';
 import * as bcrypt from 'bcrypt';
+import * as speakeasy from 'speakeasy';
+import * as QRCode from 'qrcode';
 import twilio from 'twilio';
 import { User } from '../../entities/user.entity';
 import { Session } from '../../entities/session.entity';
@@ -177,5 +180,161 @@ export class AuthService {
     if (ua.includes('mac')) return 'macos';
     if (ua.includes('linux')) return 'linux';
     return 'web';
+  }
+
+  // Story 1.7: Session Management
+  async getActiveSessions(userId: string): Promise<Session[]> {
+    return this.sessionRepository.find({
+      where: { userId },
+      order: { lastActive: 'DESC' },
+    });
+  }
+
+  async revokeSession(userId: string, sessionId: string): Promise<boolean> {
+    const result = await this.sessionRepository.delete({
+      id: sessionId,
+      userId,
+    });
+    return (result.affected ?? 0) > 0;
+  }
+
+  async refreshToken(oldRefreshToken: string): Promise<AuthResponse> {
+    // Find session by refresh token (compare hashed)
+    const sessions = await this.sessionRepository.find();
+    let validSession: Session | null = null;
+
+    for (const session of sessions) {
+      const isValid = await bcrypt.compare(
+        oldRefreshToken,
+        session.refreshToken,
+      );
+      if (isValid) {
+        validSession = session;
+        break;
+      }
+    }
+
+    if (!validSession) {
+      throw new UnauthorizedException('Invalid refresh token');
+    }
+
+    // Check expiration
+    if (new Date() > validSession.expiresAt) {
+      await this.sessionRepository.delete({ id: validSession.id });
+      throw new UnauthorizedException('Refresh token expired');
+    }
+
+    // Get user
+    const user = await this.userRepository.findOne({
+      where: { id: validSession.userId },
+    });
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
+
+    // Generate new tokens
+    const newRefreshToken = this.generateRandomToken();
+    const hashedRefreshToken = await bcrypt.hash(newRefreshToken, 10);
+
+    // Update session
+    validSession.refreshToken = hashedRefreshToken;
+    validSession.lastActive = new Date();
+    await this.sessionRepository.save(validSession);
+
+    // Generate new access token
+    const accessToken = this.jwtService.sign(
+      {
+        sub: user.id,
+        phoneNumber: user.phoneNumber,
+        sessionId: validSession.id,
+      },
+      { expiresIn: '15m' },
+    );
+
+    return {
+      accessToken,
+      refreshToken: newRefreshToken,
+      user,
+    };
+  }
+
+  // Story 1.8: Two-Factor Authentication
+  async enable2FA(
+    userId: string,
+  ): Promise<{ secret: string; qrCodeUrl: string; backupCodes: string[] }> {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    // Generate TOTP secret
+    const secret = speakeasy.generateSecret({
+      name: `TelegramClone:${user.username || user.phoneNumber}`,
+      length: 32,
+    });
+
+    // Generate QR code
+    const qrCodeUrl = await QRCode.toDataURL(secret.otpauth_url || '');
+
+    // Generate backup codes
+    const backupCodes = Array.from({ length: 10 }, () =>
+      Math.random().toString(36).substring(2, 10).toUpperCase(),
+    );
+
+    // Store secret (encrypted - for now just base32)
+    user.twoFaSecret = secret.base32;
+    user.twoFaEnabled = false; // Pending verification
+    await this.userRepository.save(user);
+
+    return {
+      secret: secret.base32,
+      qrCodeUrl,
+      backupCodes,
+    };
+  }
+
+  async verify2FA(userId: string, token: string): Promise<boolean> {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user || !user.twoFaSecret) {
+      throw new BadRequestException('2FA not set up');
+    }
+
+    const isValid = speakeasy.totp.verify({
+      secret: user.twoFaSecret,
+      encoding: 'base32',
+      token,
+      window: 2,
+    });
+
+    if (isValid) {
+      user.twoFaEnabled = true;
+      await this.userRepository.save(user);
+    }
+
+    return isValid;
+  }
+
+  async disable2FA(userId: string, token: string): Promise<boolean> {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user || !user.twoFaEnabled) {
+      throw new BadRequestException('2FA not enabled');
+    }
+
+    const isValid = speakeasy.totp.verify({
+      secret: user.twoFaSecret!,
+      encoding: 'base32',
+      token,
+      window: 2,
+    });
+
+    if (!isValid) {
+      throw new UnauthorizedException('Invalid 2FA token');
+    }
+
+    user.twoFaEnabled = false;
+    delete user.twoFaSecret;
+    await this.userRepository.save(user);
+
+    return true;
   }
 }
