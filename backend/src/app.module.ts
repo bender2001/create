@@ -1,8 +1,12 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { GraphQLModule } from '@nestjs/graphql';
+import { MercuriusDriver, MercuriusDriverConfig } from '@nestjs/mercurius';
 import { TerminusModule } from '@nestjs/terminus';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AppResolver } from './app.resolver';
+import { AppGateway } from './app.gateway';
 import { HealthController } from './health/health.controller';
 import { User } from './entities/user.entity';
 import { Session } from './entities/session.entity';
@@ -26,9 +30,15 @@ import { Contact } from './entities/contact.entity';
         retryDelay: 3000,
       }),
     }),
+    GraphQLModule.forRoot<MercuriusDriverConfig>({
+      driver: MercuriusDriver,
+      graphiql: process.env.NODE_ENV === 'development',
+      autoSchemaFile: true, // Code-first schema generation
+      sortSchema: true,
+    }),
     TerminusModule,
   ],
   controllers: [AppController, HealthController],
-  providers: [AppService],
+  providers: [AppService, AppResolver, AppGateway],
 })
 export class AppModule {}

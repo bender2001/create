@@ -1,0 +1,250 @@
+<story-context id="bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>1.3</storyId>
+    <title>GraphQL API Foundation &amp; WebSocket Setup</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-11-04</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/stories/1-3-graphql-api-foundation-websocket-setup.md</sourceStoryPath>
+  </metadata>
+
+  <tech-stack>
+    <frontend>
+      <framework>React 18 with TypeScript</framework>
+      <styling>styled-components - use ThemeProvider for consistent theming</styling>
+      <graphql>Apollo Client - useQuery for reads, useMutation for writes, useSubscription for real-time</graphql>
+      <routing>React Router v6 - use createBrowserRouter</routing>
+      <icons>lucide-react - import { IconName } from 'lucide-react'</icons>
+      <folder-structure>
+        <components>src/components/{feature}/{ComponentName}.tsx</components>
+        <pages>src/pages/{PageName}.tsx</pages>
+        <routes>src/routes/index.tsx</routes>
+        <graphql>src/graphql/{queries|mutations|subscriptions}/{name}.ts</graphql>
+      </folder-structure>
+      <rules>
+        <rule critical="true">NO any or unknown types allowed</rule>
+        <rule>Use styled-components for ALL styling (no CSS files)</rule>
+        <rule>Create styled components in separate .styles.ts files</rule>
+        <rule>All props must be typed with interfaces</rule>
+      </rules>
+    </frontend>
+
+    <backend>
+      <framework>NestJS with TypeScript and Fastify</framework>
+      <graphql>Mercurius with code-first approach</graphql>
+      <database>TypeORM with PostgreSQL (Neon)</database>
+      <folder-structure>
+        <entities>src/entities/{Entity}.entity.ts</entities>
+        <resolvers>src/resolvers/{Entity}.resolver.ts</resolvers>
+        <services>src/services/{Entity}.service.ts</services>
+        <decorators>src/decorators/{Decorator}.decorator.ts</decorators>
+        <enums>src/enums/{Enum}.enum.ts</enums>
+      </folder-structure>
+      <rules>
+        <rule critical="true">NO any or unknown types allowed</rule>
+        <rule>Use @ObjectType, @Field decorators for GraphQL schemas</rule>
+        <rule>Use @Entity, @Column, @ManyToOne, etc. for TypeORM</rule>
+        <rule>Use @Resolver, @Query, @Mutation, @Subscription for endpoints</rule>
+        <rule>Single module architecture - all code in src/</rule>
+        <rule>Generate migrations after entity changes</rule>
+      </rules>
+    </backend>
+
+    <development-workflow>
+      <step>1. Read story + context carefully</step>
+      <step>2. Determine entities/services/resolvers needed</step>
+      <step>3. Frontend: Create/modify components, pages, GraphQL operations</step>
+      <step>4. Backend: Create/modify entities, resolvers, services</step>
+      <step>5. If entities changed: npm run migration:generate then migration:run</step>
+      <step>6. Install new dependencies if needed</step>
+      <step>7. Run builds (frontend + backend)</step>
+      <step>8. Run linters</step>
+      <step>9. Verify servers start successfully</step>
+      <step>10. Commit with format: "Implement story: {story-key}"</step>
+    </development-workflow>
+  </tech-stack>
+
+  <story>
+    <asA>developer</asA>
+    <iWant>GraphQL API layer with WebSocket support</iWant>
+    <soThat>clients can query data and receive real-time updates</soThat>
+    <tasks>
+      - Configure Mercurius GraphQL server (code-first)
+      - Create basic resolvers (test queries)
+      - Configure WebSocket server foundation
+      - Implement error handling middleware
+      - Configure request logging (Winston)
+      - Configure CORS and security (Helmet)
+      - Test and verify GraphQL Playground and WebSocket
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="1">Mercurius GraphQL server configured (code-first approach per config)</criterion>
+    <criterion id="2">GraphQL Playground enabled for development</criterion>
+    <criterion id="3">WebSocket server configured for real-time messaging</criterion>
+    <criterion id="4">Basic Query and Mutation types created</criterion>
+    <criterion id="5">GraphQL schema auto-generated from TypeScript types</criterion>
+    <criterion id="6">Error handling middleware implemented</criterion>
+    <criterion id="7">Request logging configured</criterion>
+    <criterion id="8">CORS configured for frontend origin</criterion>
+    <criterion id="9">API reachable at /graphql endpoint</criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc path="docs/epic-1-context.md" title="Epic 1 Technical Context" section="APIs and Interfaces">
+        GraphQL schema with User, Session types. Queries: me, user, getProfile. Mutations will be added in later stories. Schema auto-generated from @ObjectType decorators.
+      </doc>
+      <doc path="docs/architecture.md" title="Decision Architecture" section="ADR-001: Why Mercurius">
+        Mercurius chosen for 30% performance advantage over Apollo. Requires Fastify. Native integration, code-first support. NestJS provides abstractions via @nestjs/mercurius.
+      </doc>
+      <doc path="docs/architecture.md" title="Decision Architecture" section="Integration Points - Frontend ↔ Backend">
+        GraphQL endpoint: http://localhost:4000/graphql (dev). WebSocket: ws://localhost:4000 (dev). Authentication via Bearer token in Authorization header (Story 1.4).
+      </doc>
+      <doc path="docs/stories/1-2-database-schema-migration-system.md" title="Previous Story" section="Completion Notes">
+        Entities created with both TypeORM and GraphQL decorators: User, Session, Contact. Ready for schema generation. GraphQL dependencies already installed.
+      </doc>
+    </docs>
+
+    <code>
+      <artifact path="backend/src/entities/user.entity.ts" kind="entity" symbol="User" reason="Has @ObjectType decorator - will be auto-included in GraphQL schema" />
+      <artifact path="backend/src/entities/session.entity.ts" kind="entity" symbol="Session" reason="Has @ObjectType decorator - will be auto-included in GraphQL schema" />
+      <artifact path="backend/src/entities/contact.entity.ts" kind="entity" symbol="Contact" reason="Has @ObjectType decorator - will be auto-included in GraphQL schema" />
+      <artifact path="backend/src/app.module.ts" kind="module" symbol="AppModule" reason="Root module - add GraphQLModule configuration here" />
+      <artifact path="backend/src/main.ts" kind="entry-point" symbol="bootstrap" reason="Must switch from Express to Fastify adapter" />
+      <artifact path="backend/src/health/health.controller.ts" kind="controller" reason="Example of REST endpoint pattern, follow for error handling" />
+    </code>
+
+    <dependencies>
+      <backend>
+        <dependency name="@nestjs/platform-fastify" version="^11.0.0" purpose="Fastify adapter (already installed)" status="installed" />
+        <dependency name="@fastify/static" version="^8.0.0" purpose="Serve GraphQL Playground static files" />
+        <dependency name="@nestjs/websockets" version="^11.0.0" purpose="WebSocket gateway support" />
+        <dependency name="@nestjs/platform-socket.io" version="^11.0.0" purpose="Socket.IO adapter for WebSocket" />
+        <dependency name="winston" version="^3.11.0" purpose="Structured logging" />
+        <dependency name="helmet" version="^7.1.0" purpose="Security headers (CORS, CSP, etc.)" />
+      </backend>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="platform" critical="true">
+      MUST switch from Express to Fastify adapter in main.ts. Mercurius requires Fastify. Change NestFactory.create(AppModule) to NestFactory.create&lt;NestFastifyApplication&gt;(AppModule, new FastifyAdapter()).
+    </constraint>
+    <constraint type="graphql" critical="true">
+      Use code-first approach with autoSchemaFile: true. Schema auto-generated from @ObjectType decorators. User, Session, Contact entities will appear in schema automatically.
+    </constraint>
+    <constraint type="playground">
+      GraphQL Playground ONLY in development. Disable in production: graphiql: process.env.NODE_ENV === 'development'
+    </constraint>
+    <constraint type="cors">
+      CORS must allow frontend origin: http://localhost:3000 (dev), configurable via FRONTEND_URL env var. Enable credentials: true for cookies/auth.
+    </constraint>
+    <constraint type="websocket">
+      WebSocket foundation only - no authentication yet (Story 1.4). Basic connection handling. Real-time messaging in Epic 2.
+    </constraint>
+    <constraint type="logging">
+      Use Winston with structured JSON format. Log operation names, execution time, errors. Include correlation IDs for tracing.
+    </constraint>
+    <constraint type="error-handling">
+      Global exception filter for GraphQL errors. Return structured errors with code, message, statusCode. Follow architecture error format.
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface name="GraphQL Module Configuration" kind="module-config">
+      <signature>
+import { MercuriusDriver, MercuriusDriverConfig } from '@nestjs/mercurius';
+
+GraphQLModule.forRoot&lt;MercuriusDriverConfig&gt;({
+  driver: MercuriusDriver,
+  graphiql: process.env.NODE_ENV === 'development',
+  autoSchemaFile: true, // Code-first
+  sortSchema: true,
+})
+      </signature>
+      <path>backend/src/app.module.ts</path>
+    </interface>
+
+    <interface name="Fastify Application Bootstrap" kind="entry-point">
+      <signature>
+import { NestFactory } from '@nestjs/core';
+import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
+
+async function bootstrap() {
+  const app = await NestFactory.create&lt;NestFastifyApplication&gt;(
+    AppModule,
+    new FastifyAdapter()
+  );
+
+  app.enableCors({
+    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+    credentials: true,
+  });
+
+  await app.listen(process.env.PORT ?? 4000, '0.0.0.0');
+}
+      </signature>
+      <path>backend/src/main.ts</path>
+    </interface>
+
+    <interface name="Test Query Resolver" kind="resolver">
+      <signature>
+import { Resolver, Query } from '@nestjs/graphql';
+
+@Resolver()
+export class AppResolver {
+  @Query(() => String)
+  hello(): string {
+    return 'Hello from GraphQL API!';
+  }
+}
+      </signature>
+      <path>backend/src/app.resolver.ts</path>
+    </interface>
+
+    <interface name="WebSocket Gateway Foundation" kind="gateway">
+      <signature>
+import { WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
+import { Server } from 'socket.io';
+
+@WebSocketGateway()
+export class AppGateway {
+  @WebSocketServer()
+  server: Server;
+
+  handleConnection(client: any) {
+    console.log('Client connected:', client.id);
+  }
+
+  handleDisconnect(client: any) {
+    console.log('Client disconnected:', client.id);
+  }
+}
+      </signature>
+      <path>backend/src/app.gateway.ts</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>
+      Jest for unit/integration tests. Test GraphQL resolvers return proper types. Test WebSocket connection/disconnection events. Test CORS allows frontend origin. Test error handling returns structured errors. Verify GraphQL schema includes User, Session, Contact types.
+    </standards>
+    <locations>
+      <backend>backend/src/**/*.spec.ts (unit), backend/test/**/*.e2e-spec.ts (integration)</backend>
+    </locations>
+    <ideas>
+      <idea ac="1">Integration test: GraphQL module initializes successfully with Mercurius driver</idea>
+      <idea ac="2">E2E test: GraphQL Playground accessible at /graphql in development mode</idea>
+      <idea ac="3">Integration test: WebSocket gateway accepts connections</idea>
+      <idea ac="4">Unit test: hello query resolver returns string response</idea>
+      <idea ac="5">Integration test: GraphQL schema contains User, Session, Contact types</idea>
+      <idea ac="6">E2E test: Invalid GraphQL query returns structured error with code</idea>
+      <idea ac="7">Integration test: Winston logger captures GraphQL operations</idea>
+      <idea ac="8">E2E test: CORS allows requests from http://localhost:3000</idea>
+      <idea ac="9">E2E test: POST to /graphql executes queries successfully</idea>
+    </ideas>
+  </tests>
+</story-context>
