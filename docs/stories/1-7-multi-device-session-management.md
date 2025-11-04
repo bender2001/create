@@ -1,6 +1,6 @@
 # Story 1.7: Multi-Device Session Management
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 

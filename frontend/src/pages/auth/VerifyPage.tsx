@@ -12,27 +12,29 @@ export const VerifyPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const phoneNumber = searchParams.get('phone') || '';
   const [errorMessage, setErrorMessage] = useState('');
-  const { register, handleSubmit, formState: { errors } } = useForm<VerifyFormData>();
-  // Using fetch for now - Apollo Client will be configured in later stories
   const [loading, setLoading] = useState(false);
-
-  const verifyPhone = async (phoneNumber: string, code: string) => {
-    const response = await fetch('http://localhost:4000/graphql', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query: VERIFY_PHONE.loc?.source.body,
-        variables: { input: { phoneNumber, code } },
-      }),
-    });
-    return response.json();
-  };
+  const { register, handleSubmit, formState: { errors } } = useForm<VerifyFormData>();
 
   const onSubmit = async (data: VerifyFormData) => {
     try {
       setErrorMessage('');
       setLoading(true);
-      const result = await verifyPhone(phoneNumber, data.code);
+
+      const response = await fetch('http://localhost:4000/graphql', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: VERIFY_PHONE.loc?.source.body,
+          variables: {
+            input: {
+              phoneNumber,
+              code: data.code,
+            },
+          },
+        }),
+      });
+
+      const result = await response.json();
 
       if (result.data?.verifyPhone) {
         const { accessToken, refreshToken, user } = result.data.verifyPhone;
@@ -42,7 +44,7 @@ export const VerifyPage: React.FC = () => {
         localStorage.setItem('refreshToken', refreshToken);
         localStorage.setItem('user', JSON.stringify(user));
 
-        // Navigate to main app (or profile setup if no username)
+        // Navigate to main app
         navigate('/');
       } else if (result.errors) {
         const errorCode = result.errors[0]?.extensions?.code;

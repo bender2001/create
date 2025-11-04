@@ -1,6 +1,6 @@
 # Story 1.8: Two-Factor Authentication (2FA)
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 

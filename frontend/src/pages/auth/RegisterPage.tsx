@@ -10,30 +10,26 @@ interface RegisterFormData {
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState('');
-  const { register, handleSubmit, formState: { errors } } = useForm<RegisterFormData>();
-  // Using fetch for now - Apollo Client will be configured in later stories
   const [loading, setLoading] = useState(false);
-
-  const registerPhone = async (phoneNumber: string) => {
-    const response = await fetch('http://localhost:4000/graphql', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query: REGISTER_PHONE.loc?.source.body,
-        variables: { phoneNumber },
-      }),
-    });
-    return response.json();
-  };
+  const { register, handleSubmit, formState: { errors } } = useForm<RegisterFormData>();
 
   const onSubmit = async (data: RegisterFormData) => {
     try {
       setErrorMessage('');
       setLoading(true);
-      const result = await registerPhone(data.phoneNumber);
+
+      const response = await fetch('http://localhost:4000/graphql', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: REGISTER_PHONE.loc?.source.body,
+          variables: { phoneNumber: data.phoneNumber },
+        }),
+      });
+
+      const result = await response.json();
 
       if (result.data?.registerPhone?.success) {
-        // Navigate to verification page with phone number
         navigate(`/verify?phone=${encodeURIComponent(data.phoneNumber)}`);
       } else if (result.errors) {
         setErrorMessage(result.errors[0]?.message || 'Failed to send verification code');
