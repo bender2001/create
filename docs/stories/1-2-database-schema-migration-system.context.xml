@@ -1,0 +1,258 @@
+<story-context id="bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>1.2</storyId>
+    <title>Database Schema &amp; Migration System</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-11-04</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/stories/1-2-database-schema-migration-system.md</sourceStoryPath>
+  </metadata>
+
+  <tech-stack>
+    <frontend>
+      <framework>React 18 with TypeScript</framework>
+      <styling>styled-components - use ThemeProvider for consistent theming</styling>
+      <graphql>Apollo Client - useQuery for reads, useMutation for writes, useSubscription for real-time</graphql>
+      <routing>React Router v6 - use createBrowserRouter</routing>
+      <icons>lucide-react - import { IconName } from 'lucide-react'</icons>
+      <folder-structure>
+        <components>src/components/{feature}/{ComponentName}.tsx</components>
+        <pages>src/pages/{PageName}.tsx</pages>
+        <routes>src/routes/index.tsx</routes>
+        <graphql>src/graphql/{queries|mutations|subscriptions}/{name}.ts</graphql>
+      </folder-structure>
+      <rules>
+        <rule critical="true">NO any or unknown types allowed</rule>
+        <rule>Use styled-components for ALL styling (no CSS files)</rule>
+        <rule>Create styled components in separate .styles.ts files</rule>
+        <rule>All props must be typed with interfaces</rule>
+      </rules>
+    </frontend>
+
+    <backend>
+      <framework>NestJS with TypeScript and Fastify</framework>
+      <graphql>Mercurius with code-first approach</graphql>
+      <database>TypeORM with PostgreSQL (Neon)</database>
+      <folder-structure>
+        <entities>src/entities/{Entity}.entity.ts</entities>
+        <resolvers>src/resolvers/{Entity}.resolver.ts</resolvers>
+        <services>src/services/{Entity}.service.ts</services>
+        <decorators>src/decorators/{Decorator}.decorator.ts</decorators>
+        <enums>src/enums/{Enum}.enum.ts</enums>
+      </folder-structure>
+      <rules>
+        <rule critical="true">NO any or unknown types allowed</rule>
+        <rule>Use @ObjectType, @Field decorators for GraphQL schemas</rule>
+        <rule>Use @Entity, @Column, @ManyToOne, etc. for TypeORM</rule>
+        <rule>Use @Resolver, @Query, @Mutation, @Subscription for endpoints</rule>
+        <rule>Single module architecture - all code in src/</rule>
+        <rule>Generate migrations after entity changes</rule>
+      </rules>
+    </backend>
+
+    <development-workflow>
+      <step>1. Read story + context carefully</step>
+      <step>2. Determine entities/services/resolvers needed</step>
+      <step>3. Frontend: Create/modify components, pages, GraphQL operations</step>
+      <step>4. Backend: Create/modify entities, resolvers, services</step>
+      <step>5. If entities changed: npm run migration:generate then migration:run</step>
+      <step>6. Install new dependencies if needed</step>
+      <step>7. Run builds (frontend + backend)</step>
+      <step>8. Run linters</step>
+      <step>9. Verify servers start successfully</step>
+      <step>10. Commit with format: "Implement story: {story-key}"</step>
+    </development-workflow>
+  </tech-stack>
+
+  <story>
+    <asA>developer</asA>
+    <iWant>a PostgreSQL database with core schema and migration system</iWant>
+    <soThat>we can store user data and manage schema changes reliably</soThat>
+    <tasks>
+      - Install TypeORM and PostgreSQL dependencies
+      - Create User entity (with GraphQL + TypeORM decorators)
+      - Create Session entity (with relationships)
+      - Create Contact entity (with relationships)
+      - Configure TypeORM with Neon PostgreSQL
+      - Generate and run initial migration
+      - Create database indexes for performance
+      - Implement health check endpoint (/health/db)
+      - Test and verify all functionality
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="1">Neon PostgreSQL database provisioned and connected</criterion>
+    <criterion id="2">TypeORM configured with auto-migrations enabled</criterion>
+    <criterion id="3">Core entities created: User, Session, Contact</criterion>
+    <criterion id="4">User entity includes: id, phoneNumber, username, displayName, bio, profilePhotoUrl, createdAt, updatedAt</criterion>
+    <criterion id="5">Session entity includes: id, userId, deviceId, platform, lastActive, createdAt</criterion>
+    <criterion id="6">Contact entity includes: userId, contactUserId, createdAt</criterion>
+    <criterion id="7">Initial migration generated and successfully applied</criterion>
+    <criterion id="8">Database connection health check endpoint implemented (/health/db)</criterion>
+    <criterion id="9">Retry logic configured (10 retries per config)</criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc path="docs/epic-1-context.md" title="Epic 1 Technical Context" section="Data Models and Contracts">
+        Complete User, Session, Contact entity definitions with TypeORM decorators. User has UUID id, phone_number (unique), username (unique), display_name, bio, profile_photo_url, two_fa fields. Session has user_id, device_id, platform enum, refresh_token (hashed), expires_at. Contact has user_id, contact_user_id relationships.
+      </doc>
+      <doc path="docs/epic-1-context.md" title="Epic 1 Technical Context" section="Database Indexes">
+        Performance-critical indexes defined: idx_users_phone_number, idx_users_username (both unique), idx_sessions_user_id, idx_sessions_expires_at, idx_contacts_user_id, idx_contacts_contact_user_id. Use TypeORM @Index() decorator.
+      </doc>
+      <doc path="docs/architecture.md" title="Decision Architecture" section="Data Architecture - Core Entities">
+        Full TypeScript entity code with TypeORM and GraphQL decorators. Shows exact field types, relationships (@OneToMany, @ManyToOne), cascade behavior, and naming conventions (snake_case columns, PascalCase classes).
+      </doc>
+      <doc path="docs/epics.md" title="Epic Breakdown" section="Story 1.2">
+        9 acceptance criteria covering Neon PostgreSQL connection, TypeORM configuration, entity creation (User/Session/Contact with specific fields), migration execution, health check endpoint, and retry logic.
+      </doc>
+      <doc path="docs/stories/1-1-project-repository-development-infrastructure.md" title="Previous Story" section="Completion Notes">
+        Backend infrastructure created at backend/ with NestJS. app.module.ts is root module for registering TypeORM. TypeScript strict mode enabled. .env.example template ready for DATABASE_URL.
+      </doc>
+    </docs>
+
+    <code>
+      <artifact path="backend/src/app.module.ts" kind="module" symbol="AppModule" reason="Root module where TypeORM will be registered with forRootAsync()" />
+      <artifact path="backend/src/main.ts" kind="entry-point" symbol="bootstrap" reason="Application entry point, already configured from Story 1.1" />
+      <artifact path="backend/.env.example" kind="config" reason="Template for DATABASE_URL environment variable" />
+      <artifact path="backend/tsconfig.json" kind="config" reason="TypeScript strict mode enabled, will validate entity types" />
+    </code>
+
+    <dependencies>
+      <backend>
+        <dependency name="@nestjs/typeorm" version="^10.0.0" purpose="NestJS integration for TypeORM" />
+        <dependency name="typeorm" version="^0.3.17" purpose="ORM for PostgreSQL with migrations" />
+        <dependency name="pg" version="^8.11.0" purpose="PostgreSQL client driver" />
+        <dependency name="@nestjs/terminus" version="^10.2.0" purpose="Health check endpoints" />
+      </backend>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="database" critical="true">
+      MUST use Neon PostgreSQL. Connection string format: postgresql://[user]:[password]@[host]/[database]?sslmode=require. SSL required for production.
+    </constraint>
+    <constraint type="typeorm" critical="true">
+      Use code-first migrations. synchronize MUST be false in production. Auto-migrations enabled per config.yaml. Generate migration after creating entities: npm run migration:generate -- -n InitialSchema
+    </constraint>
+    <constraint type="entity-decorators" critical="true">
+      ALL entities MUST have both TypeORM decorators (@Entity, @Column, @PrimaryGeneratedColumn) AND GraphQL decorators (@ObjectType, @Field). This is required for code-first GraphQL schema generation in Story 1.3.
+    </constraint>
+    <constraint type="naming" critical="true">
+      Tables: snake_case plural (users, sessions, contacts). Columns: snake_case singular (phone_number, created_at). Entity files: kebab-case (user.entity.ts). Classes: PascalCase (User, Session, Contact).
+    </constraint>
+    <constraint type="relationships">
+      User ↔ Session: One-to-many with cascade delete. Session ↔ User: Many-to-one. Contact ↔ User: Two many-to-one (userId and contactUserId both reference User).
+    </constraint>
+    <constraint type="connection-pool">
+      Max 20 connections per config. Connection timeout 10 seconds. Retry attempts: 10 with 3 second delay between retries. Must implement exponential backoff.
+    </constraint>
+    <constraint type="uuid">
+      Use UUID for all primary keys (@PrimaryGeneratedColumn('uuid')). PostgreSQL uuid-ossp extension (enabled by default in Neon).
+    </constraint>
+    <constraint type="indexes">
+      MUST create indexes on: users.phone_number (unique), users.username (unique), sessions.user_id, sessions.expires_at, contacts.user_id, contacts.contact_user_id. Use @Index() decorator.
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface name="TypeORM Module Configuration" kind="module-config">
+      <signature>
+TypeOrmModule.forRootAsync({
+  useFactory: () => ({
+    type: 'postgres',
+    url: process.env.DATABASE_URL,
+    entities: [User, Session, Contact],
+    synchronize: false,
+    autoLoadEntities: true,
+    ssl: process.env.NODE_ENV === 'production',
+    extra: {
+      max: 20,
+      connectionTimeoutMillis: 10000,
+    },
+    retryAttempts: 10,
+    retryDelay: 3000,
+  }),
+})
+      </signature>
+      <path>backend/src/app.module.ts</path>
+    </interface>
+
+    <interface name="User Entity Structure" kind="entity">
+      <signature>
+@Entity('users')
+@ObjectType()
+export class User {
+  @PrimaryGeneratedColumn('uuid')
+  @Field(() => ID)
+  id: string;
+
+  @Column({ name: 'phone_number', unique: true })
+  @Field()
+  @Index()
+  phoneNumber: string;
+
+  @Column({ unique: true, nullable: true })
+  @Field({ nullable: true })
+  @Index()
+  username?: string;
+
+  @Column({ name: 'display_name' })
+  @Field()
+  displayName: string;
+
+  @Column({ nullable: true })
+  @Field({ nullable: true })
+  bio?: string;
+
+  @Column({ name: 'profile_photo_url', nullable: true })
+  @Field({ nullable: true })
+  profilePhotoUrl?: string;
+
+  @CreateDateColumn({ name: 'created_at' })
+  @Field()
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at' })
+  @Field()
+  updatedAt: Date;
+
+  @OneToMany(() => Session, session => session.user, { cascade: true })
+  sessions: Session[];
+}
+      </signature>
+      <path>backend/src/entities/user.entity.ts</path>
+    </interface>
+
+    <interface name="Health Check Response" kind="rest-endpoint">
+      <signature>
+GET /health/db
+Response 200: { status: 'ok', database: 'up' }
+Response 503: { status: 'error', database: 'down', message: string }
+      </signature>
+      <path>backend/src/health/health.controller.ts</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>
+      Jest for unit/integration tests. Test entities: validate decorators, field types, relationships. Test database connection with retry logic. Test migrations: generation, execution, rollback. Test health check: success (200) and failure (503) responses. Target 80% coverage minimum.
+    </standards>
+    <locations>
+      <backend>backend/src/**/*.spec.ts (unit), backend/test/**/*.e2e-spec.ts (integration)</backend>
+    </locations>
+    <ideas>
+      <idea ac="1">Integration test: Connect to test database, verify connection successful</idea>
+      <idea ac="2">Unit test: Verify TypeORM module configuration has correct options (retryAttempts, max connections)</idea>
+      <idea ac="3">Unit test: Validate User entity has all required fields with correct decorators</idea>
+      <idea ac="4">Unit test: Validate User entity field names map to snake_case columns</idea>
+      <idea ac="5">Unit test: Validate Session entity has relationship to User with cascade delete</idea>
+      <idea ac="6">Unit test: Validate Contact entity has two relationships to User</idea>
+      <idea ac="7">Integration test: Generate migration, verify SQL creates tables and indexes</idea>
+      <idea ac="8">E2E test: Call /health/db, verify 200 response when database connected</idea>
+      <idea ac="9">Integration test: Simulate connection failure, verify 10 retry attempts with delays</idea>
+    </ideas>
+  </tests>
+</story-context>
