@@ -1,0 +1,305 @@
+<story-context id="bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>1.4</storyId>
+    <title>Phone Number Registration &amp; SMS Verification</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-11-04</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/stories/1-4-phone-number-registration-sms-verification.md</sourceStoryPath>
+  </metadata>
+
+  <tech-stack>
+    <frontend>
+      <framework>React 18 with TypeScript</framework>
+      <styling>styled-components - use ThemeProvider for consistent theming</styling>
+      <graphql>Apollo Client - useQuery for reads, useMutation for writes</graphql>
+      <routing>React Router v6 - use createBrowserRouter</routing>
+      <icons>lucide-react - import { IconName } from 'lucide-react'</icons>
+      <folder-structure>
+        <components>src/components/{feature}/{ComponentName}.tsx</components>
+        <pages>src/pages/{PageName}.tsx</pages>
+        <routes>src/routes/index.tsx</routes>
+        <graphql>src/graphql/{queries|mutations}/{name}.ts</graphql>
+      </folder-structure>
+      <rules>
+        <rule critical="true">NO any or unknown types allowed</rule>
+        <rule>Use styled-components for ALL styling (no CSS files)</rule>
+        <rule>Create styled components in separate .styles.ts files</rule>
+        <rule>All props must be typed with interfaces</rule>
+      </rules>
+    </frontend>
+
+    <backend>
+      <framework>NestJS with TypeScript and Fastify</framework>
+      <graphql>Mercurius with code-first approach</graphql>
+      <database>TypeORM with PostgreSQL (Neon)</database>
+      <folder-structure>
+        <entities>src/entities/{Entity}.entity.ts</entities>
+        <modules>src/modules/{module}/ - contains resolver, service, dto/</modules>
+        <resolvers>src/modules/{module}/{module}.resolver.ts</resolvers>
+        <services>src/modules/{module}/{module}.service.ts</services>
+        <decorators>src/decorators/{Decorator}.decorator.ts</decorators>
+        <enums>src/enums/{Enum}.enum.ts</enums>
+      </folder-structure>
+      <rules>
+        <rule critical="true">NO any or unknown types allowed</rule>
+        <rule>Use @ObjectType, @Field, @InputType decorators for GraphQL</rule>
+        <rule>Use @Resolver, @Query, @Mutation for endpoints</rule>
+        <rule>Business logic in services, NOT resolvers</rule>
+        <rule>Create modules with: module.ts, resolver.ts, service.ts, dto/</rule>
+      </rules>
+    </backend>
+
+    <development-workflow>
+      <step>1. Read story + context carefully</step>
+      <step>2. Create auth module structure (module, resolver, service, dtos)</step>
+      <step>3. Implement backend authentication logic</step>
+      <step>4. Create frontend pages and GraphQL mutations</step>
+      <step>5. Install dependencies as needed</step>
+      <step>6. Run builds and fix TypeScript errors</step>
+      <step>7. Run linters</step>
+      <step>8. Test registration flow end-to-end</step>
+      <step>9. Commit with format: "Implement story: {story-key}"</step>
+    </development-workflow>
+  </tech-stack>
+
+  <story>
+    <asA>new user</asA>
+    <iWant>to register using my phone number with SMS verification</iWant>
+    <soThat>I can create an account securely</soThat>
+    <tasks>
+      - Install authentication and SMS dependencies
+      - Create auth module structure (module, resolver, service, DTOs)
+      - Implement phone registration with validation
+      - Integrate Twilio SMS service
+      - Implement phone verification and User creation
+      - Implement JWT token generation
+      - Create authentication guards and decorators
+      - Create frontend registration UI (RegisterPage, VerifyPage)
+      - Implement error handling and rate limiting
+      - Test complete registration flow
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="1">GraphQL mutation registerPhone(phoneNumber: String!) implemented</criterion>
+    <criterion id="2">Phone number validation (E.164 format)</criterion>
+    <criterion id="3">SMS verification code generation (6-digit random code)</criterion>
+    <criterion id="4">SMS service integration (Twilio or similar) configured</criterion>
+    <criterion id="5">Verification code stored with 10-minute expiration</criterion>
+    <criterion id="6">Mutation verifyPhone(phoneNumber: String!, code: String!) implemented</criterion>
+    <criterion id="7">Upon successful verification, User record created in database</criterion>
+    <criterion id="8">JWT access token and refresh token generated</criterion>
+    <criterion id="9">Rate limiting applied (max 3 SMS per phone per hour)</criterion>
+    <criterion id="10">Frontend registration form created with phone input and code entry</criterion>
+    <criterion id="11">Error handling for invalid phone, expired code, too many attempts</criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc path="docs/epic-1-context.md" title="Epic 1 Technical Context" section="Workflows and Sequencing - Flow 1">
+        Complete phone registration flow: User enters phone → Frontend calls registerPhone → Backend generates 6-digit code → Store in Redis (10min TTL) → Send SMS via Twilio → User enters code → Backend validates → Create User → Generate JWT tokens → Return AuthResponse
+      </doc>
+      <doc path="docs/epic-1-context.md" title="Epic 1 Technical Context" section="APIs and Interfaces - Mutations">
+        registerPhone(phoneNumber: String!): RegisterResponse! and verifyPhone(phoneNumber: String!, code: String!): AuthResponse! with full type definitions. AuthResponse includes accessToken, refreshToken, user.
+      </doc>
+      <doc path="docs/architecture.md" title="Decision Architecture" section="Security Architecture - Authentication Flow">
+        Step-by-step authentication flow with SMS verification, token generation, session creation. Includes security considerations: TLS, bcrypt for tokens, rate limiting.
+      </doc>
+      <doc path="docs/stories/1-3-graphql-api-foundation-websocket-setup.md" title="Previous Story" section="Completion Notes">
+        GraphQL module configured with Mercurius. Resolver pattern established in app.resolver.ts. Register resolvers in app.module.ts providers. Fastify adapter active.
+      </doc>
+      <doc path="docs/stories/1-2-database-schema-migration-system.md" title="Story 1.2" section="Completion Notes">
+        User entity exists at backend/src/entities/user.entity.ts. Session entity ready for JWT session tracking. Database connected to Neon PostgreSQL.
+      </doc>
+    </docs>
+
+    <code>
+      <artifact path="backend/src/entities/user.entity.ts" kind="entity" symbol="User" reason="Will be created in verifyPhone mutation after code validation" />
+      <artifact path="backend/src/entities/session.entity.ts" kind="entity" symbol="Session" reason="Session record created with refresh token on successful verification" />
+      <artifact path="backend/src/app.resolver.ts" kind="resolver" symbol="AppResolver" reason="Example resolver pattern - follow for auth.resolver.ts structure" />
+      <artifact path="backend/src/app.module.ts" kind="module" symbol="AppModule" reason="Register AuthModule here in imports array" />
+    </code>
+
+    <dependencies>
+      <backend>
+        <dependency name="@nestjs/jwt" version="^10.0.0" purpose="JWT token generation and validation" />
+        <dependency name="@nestjs/passport" version="^10.0.0" purpose="Passport authentication framework" />
+        <dependency name="passport" version="^0.7.0" purpose="Authentication middleware" />
+        <dependency name="passport-jwt" version="^4.0.1" purpose="JWT strategy for Passport" />
+        <dependency name="bcrypt" version="^5.1.1" purpose="Hash refresh tokens before storing" />
+        <dependency name="twilio" version="^5.0.0" purpose="Send SMS verification codes" />
+        <dependency name="ioredis" version="^5.3.0" purpose="Redis client for verification codes and rate limiting" />
+        <dependency name="@types/bcrypt" version="^5.0.0" purpose="TypeScript types for bcrypt" devDependency="true" />
+        <dependency name="@types/passport-jwt" version="^4.0.0" purpose="TypeScript types for passport-jwt" devDependency="true" />
+      </backend>
+      <frontend>
+        <dependency name="@apollo/client" version="^3.8.0" purpose="GraphQL client for mutations" />
+        <dependency name="graphql" version="^16.8.0" purpose="GraphQL for Apollo Client" />
+        <dependency name="react-hook-form" version="^7.48.0" purpose="Form validation and management" />
+        <dependency name="zod" version="^3.22.0" purpose="Schema validation for forms" />
+      </frontend>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="phone-validation" critical="true">
+      Phone numbers MUST be validated in E.164 format: +[country code][number]. Regex: ^\+[1-9]\d{1,14}$. Validate on both frontend and backend.
+    </constraint>
+    <constraint type="security" critical="true">
+      NEVER reveal if a phone number is registered or not in registerPhone response. Always return success to prevent enumeration attacks. Rate limiting prevents abuse.
+    </constraint>
+    <constraint type="redis-storage" critical="true">
+      Verification codes stored in Redis with key: verification:{phoneNumber}, TTL: 600 seconds (10 minutes). Auto-expires. Rate limit key: verification:ratelimit:{phoneNumber}, TTL: 3600 seconds (1 hour).
+    </constraint>
+    <constraint type="jwt-tokens" critical="true">
+      Access token: 15-minute expiry, signed with JWT_SECRET. Refresh token: 30-day expiry, MUST be hashed with bcrypt before storing in Session table. Token payload: { userId, phoneNumber, sessionId }.
+    </constraint>
+    <constraint type="rate-limiting" critical="true">
+      Max 3 SMS per phone number per hour. Use Redis INCR with EXPIRE. Throw RATE_LIMIT_EXCEEDED error if limit reached.
+    </constraint>
+    <constraint type="verification-code" critical="true">
+      6-digit random number (100000-999999). Generate with Math.floor(Math.random() * 900000) + 100000. Store in Redis, not database.
+    </constraint>
+    <constraint type="session-creation">
+      On successful verification, create Session record with: userId, deviceId (generated), platform (detect from user agent), refreshToken (hashed), ipAddress, userAgent, expiresAt (30 days).
+    </constraint>
+    <constraint type="module-structure">
+      Create auth module at backend/src/modules/auth/ with: auth.module.ts, auth.resolver.ts, auth.service.ts, dto/register-phone.input.ts, dto/verify-phone.input.ts
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface name="RegisterPhone Mutation" kind="graphql-mutation">
+      <signature>
+@Mutation(() => RegisterResponse)
+async registerPhone(
+  @Args('phoneNumber') phoneNumber: string,
+): Promise&lt;RegisterResponse&gt; {
+  return this.authService.registerPhone(phoneNumber);
+}
+
+// RegisterResponse type
+@ObjectType()
+class RegisterResponse {
+  @Field()
+  success: boolean;
+
+  @Field()
+  message: string;
+}
+      </signature>
+      <path>backend/src/modules/auth/auth.resolver.ts</path>
+    </interface>
+
+    <interface name="VerifyPhone Mutation" kind="graphql-mutation">
+      <signature>
+@Mutation(() => AuthResponse)
+async verifyPhone(
+  @Args('input') input: VerifyPhoneInput,
+  @Context() context: any,
+): Promise&lt;AuthResponse&gt; {
+  const ipAddress = context.request.ip;
+  const userAgent = context.request.headers['user-agent'];
+  return this.authService.verifyPhone(input, ipAddress, userAgent);
+}
+
+// AuthResponse type
+@ObjectType()
+class AuthResponse {
+  @Field()
+  accessToken: string;
+
+  @Field()
+  refreshToken: string;
+
+  @Field(() => User)
+  user: User;
+}
+      </signature>
+      <path>backend/src/modules/auth/auth.resolver.ts</path>
+    </interface>
+
+    <interface name="JWT Strategy" kind="passport-strategy">
+      <signature>
+import { Injectable } from '@nestjs/common';
+import { PassportStrategy } from '@nestjs/passport';
+import { ExtractJwt, Strategy } from 'passport-jwt';
+
+@Injectable()
+export class JwtStrategy extends PassportStrategy(Strategy) {
+  constructor() {
+    super({
+      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      ignoreExpiration: false,
+      secretOrKey: process.env.JWT_SECRET,
+    });
+  }
+
+  async validate(payload: any) {
+    return { userId: payload.sub, phoneNumber: payload.phoneNumber };
+  }
+}
+      </signature>
+      <path>backend/src/modules/auth/jwt.strategy.ts</path>
+    </interface>
+
+    <interface name="CurrentUser Decorator" kind="decorator">
+      <signature>
+import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+
+export const CurrentUser = createParamDecorator(
+  (data: unknown, context: ExecutionContext) => {
+    const request = context.switchToHttp().getRequest();
+    return request.user;
+  },
+);
+      </signature>
+      <path>backend/src/decorators/current-user.decorator.ts</path>
+    </interface>
+
+    <interface name="RegisterPhone Frontend" kind="graphql-mutation-hook">
+      <signature>
+import { gql, useMutation } from '@apollo/client';
+
+const REGISTER_PHONE = gql`
+  mutation RegisterPhone($phoneNumber: String!) {
+    registerPhone(phoneNumber: $phoneNumber) {
+      success
+      message
+    }
+  }
+`;
+
+export function useRegisterPhone() {
+  return useMutation(REGISTER_PHONE);
+}
+      </signature>
+      <path>frontend/src/graphql/mutations/registerPhone.ts</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>
+      Jest for unit/integration tests. Test phone validation regex. Mock Twilio SDK for SMS tests. Mock Redis for verification code storage. Test JWT token generation and validation. Test rate limiting with multiple requests. Frontend: React Testing Library for component tests.
+    </standards>
+    <locations>
+      <backend>backend/src/**/*.spec.ts (unit), backend/test/**/*.e2e-spec.ts (integration)</backend>
+      <frontend>frontend/src/**/*.test.tsx (components)</frontend>
+    </locations>
+    <ideas>
+      <idea ac="1">Unit test: registerPhone mutation calls auth service with phone number</idea>
+      <idea ac="2">Unit test: E.164 validation rejects invalid formats (+123, 1234567890, etc.)</idea>
+      <idea ac="3">Unit test: Generate 6-digit code is between 100000-999999</idea>
+      <idea ac="4">Integration test: Twilio client sends SMS (mocked)</idea>
+      <idea ac="5">Integration test: Redis stores code with 600 second TTL</idea>
+      <idea ac="6">Unit test: verifyPhone mutation validates code from Redis</idea>
+      <idea ac="7">Integration test: User created in database after successful verification</idea>
+      <idea ac="8">Unit test: JWT tokens generated with correct expiry times (15min access, 30day refresh)</idea>
+      <idea ac="9">Integration test: Rate limiting blocks 4th SMS request within hour</idea>
+      <idea ac="10">E2E test: Frontend RegisterPage submits phone number successfully</idea>
+      <idea ac="11">E2E test: Invalid code returns CODE_INVALID error</idea>
+    </ideas>
+  </tests>
+</story-context>

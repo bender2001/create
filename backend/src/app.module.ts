@@ -8,6 +8,7 @@ import { AppService } from './app.service';
 import { AppResolver } from './app.resolver';
 import { AppGateway } from './app.gateway';
 import { HealthController } from './health/health.controller';
+import { AuthModule } from './modules/auth/auth.module';
 import { User } from './entities/user.entity';
 import { Session } from './entities/session.entity';
 import { Contact } from './entities/contact.entity';
@@ -37,6 +38,7 @@ import { Contact } from './entities/contact.entity';
       sortSchema: true,
     }),
     TerminusModule,
+    AuthModule,
   ],
   controllers: [AppController, HealthController],
   providers: [AppService, AppResolver, AppGateway],
