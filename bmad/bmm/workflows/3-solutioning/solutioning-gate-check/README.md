@@ -174,4 +174,4 @@ For issues or questions about this workflow:
 
 ---
 
-_This workflow is part of the BMad Method v6-alpha suite of planning and solutioning tools_
+_This workflow is part of the BMad Method v7 suite of planning and solutioning tools_

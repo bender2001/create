@@ -66,4 +66,4 @@ Routing guidance:
 - `story-context` — Generates Story Context for a single story
 - `tech-spec` — Generates epic Tech Spec documents
 
-_Part of the BMAD Method v6 — Implementation Phase_
+_Part of the BMAD Method v7 — Implementation Phase_

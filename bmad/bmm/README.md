@@ -2,9 +2,13 @@
 
 The BMM (BMad Method Module) is the core orchestration system for the BMad Method, providing comprehensive software development lifecycle management through specialized agents, workflows, teams, and tasks.
 
+## 🚀 Version 7.0 - Autonomous Development
+
+BMM v7 introduces **fully autonomous development** - stories implement themselves from requirements to running code with intelligent retry logic, auto-fix capabilities, and epic-level orchestration. See [v7 Transformation Summary](./BMM-v7-TRANSFORMATION-SUMMARY.md) for complete details.
+
 ## 📚 Essential Reading
 
-**Before using BMM, you MUST read the [BMM v6 Workflows Guide](./workflows/README.md).** This document explains the revolutionary v6a workflow system and how all components work together.
+**Before using BMM, you MUST read the [BMM v7 Workflows Guide](./workflows/README.md).** This document explains the revolutionary v7 autonomous workflow system and how all components work together.
 
 ## Module Structure
 
@@ -44,14 +48,18 @@ The heart of BMM - structured workflows for the four development phases:
    - Routes to appropriate documentation based on project complexity
 
 3. **Solutioning Phase** (Level 3-4 projects)
-   - `3-solutioning` - Architecture design
+   - `architecture` - Architecture design
+   - `setup-project` - **v7 NEW**: Autonomous project scaffolding
    - `tech-spec` - Epic-specific technical specifications
+   - `solutioning-gate-check` - Readiness validation
 
 4. **Implementation Phase** (Iterative)
+   - `execute-epic` - **v7 Autonomous**: Complete epic orchestration (SM agent)
+   - `epic-tech-context` - Epic-level technical context (v7)
    - `create-story` - Story drafting (SM agent)
    - `story-ready` - Approve story for development (SM agent)
    - `story-context` - Expertise injection (SM agent)
-   - `dev-story` - Implementation (DEV agent)
+   - `dev-story` - **v7 Autonomous**: Implementation (DEV agent)
    - `story-done` - Mark story done (DEV agent)
    - `code-review` - Quality validation (DEV/SR agent)
    - `correct-course` - Issue resolution

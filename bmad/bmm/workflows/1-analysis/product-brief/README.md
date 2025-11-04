@@ -177,4 +177,4 @@ For issues or questions:
 
 ---
 
-_Part of the BMad Method v6 - BMM (Method) Module_
+_Part of the BMad Method v7 - BMM (Method) Module_

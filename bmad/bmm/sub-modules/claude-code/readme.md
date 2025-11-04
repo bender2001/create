@@ -66,9 +66,12 @@ When Claude Code is selected during BMAD installation:
 
 ## Injection Points
 
-All injection points in this module are documented in: `{project-root}{output_folder}/injection-points.md` - ensure this is kept up to date.
+Injection points are managed at the workflow level, not centrally. Each workflow that implements Claude Code enhancements has its own `claude-code/` directory with an `injections.yaml` file.
 
-Injection points allow IDE-specific content to be added during installation without modifying source files. They use HTML comment syntax and are replaced during the installation process based on user selections.
+**Current implementations:**
+- `workflows/1-analysis/research/claude-code/` - Market research subagent injections
+
+Injection points allow IDE-specific content to be added during installation without modifying source files. They use HTML comment syntax (`<!-- IDE-INJECT-POINT: name -->`) and are replaced during the installation process based on user selections.
 
 ## Configuration Files
 

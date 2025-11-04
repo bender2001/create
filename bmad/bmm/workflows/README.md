@@ -1,12 +1,18 @@
 ---
-last-redoc-date: 2025-10-12
+last-redoc-date: 2025-11-04
 ---
 
-# BMM Workflows - The Complete v6 Flow
+# BMM Workflows - The Complete v7 Flow
 
-The BMM (BMAD Method Module) orchestrates software development through four distinct phases, each with specialized workflows that adapt to project scale (Level 0-4) and context (greenfield vs brownfield). This document serves as the master guide for understanding how these workflows interconnect to deliver the revolutionary v6 methodology.
+The BMM (BMAD Method Module) orchestrates software development through four distinct phases, each with specialized workflows that adapt to project scale (Level 0-4) and context (greenfield vs brownfield). This document serves as the master guide for understanding how these workflows interconnect to deliver the revolutionary v7 autonomous methodology.
 
-## Core v6 Innovations
+## Core v7 Innovations
+
+**Fully Autonomous Implementation**: Stories implement themselves from requirements to running code with intelligent retry logic and auto-fix capabilities (v7).
+
+**Epic Orchestration**: Execute entire epics with a single command - context generation, story implementation, code review, and completion all automated (v7).
+
+**Opinionated Tech Stack**: Production-ready React/Vite + NestJS/Mercurius stack with auto-scaffolding and migration management (v7).
 
 **Scale-Adaptive Planning**: Projects automatically route through different workflows based on complexity (Level 0-4), ensuring appropriate documentation and process overhead.
 
@@ -53,6 +59,8 @@ The BMM (BMAD Method Module) orchestrates software development through four dist
 │           (Software Levels 2-4 / Complex Games)              │
 ├──────────────────────────────────────────────────────────────┤
 │  create-architecture ──→ architecture.md                     │
+│       ↓ (v7: auto-chains)                                    │
+│  setup-project ──→ Full project scaffolding (v7)             │
 │  validate-architecture (optional)                            │
 │  solutioning-gate-check (recommended/required)               │
 └────────────────────────────────────────────────────────────┬─┘
@@ -63,7 +71,18 @@ The BMM (BMAD Method Module) orchestrates software development through four dist
 ├──────────────────────────────────────────────────────────────┤
 │  sprint-planning ──→ sprint-status.yaml                      │
 │       ↓                                                      │
-│  ┌─→ epic-tech-context (per epic)                            │
+│  ┌─→ execute-epic (v7: one command = full epic) ───────┐     │
+│  │   │                                                  │     │
+│  │   ├─→ epic-tech-context (auto)                       │     │
+│  │   ├─→ story-context (auto per story)                 │     │
+│  │   ├─→ dev-story (auto per story)                     │     │
+│  │   └─→ code-review (auto batch review)                │     │
+│  │                                                      ↓     │
+│  │   retrospective ←───────────────── [epic done] ───────     │
+│  │                                                            │
+│  OR Manual Story-by-Story (traditional):                     │
+│  │                                                           │
+│  ├─→ epic-tech-context (per epic)                            │
 │  │   ↓                                                       │
 │  │   create-story ──→ story-context ──→ dev-story ─┐         │
 │  │                                                 ↓         │
@@ -564,10 +583,10 @@ bmad sm correct-course       # If issues arise
 
 ---
 
-**Version**: v6-alpha
-**Last Updated**: 2025-10-26
+**Version**: v7.0
+**Last Updated**: 2025-11-04
 
-This document serves as the authoritative guide to BMM v6a workflow execution. For detailed information about individual workflows, see their respective README files in the workflow folders.
+This document serves as the authoritative guide to BMM v7 autonomous workflow execution. For detailed information about individual workflows, see their respective README files in the workflow folders.
 
 ## Related Documentation
 

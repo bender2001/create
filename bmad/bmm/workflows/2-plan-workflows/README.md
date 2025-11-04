@@ -47,7 +47,7 @@ The workflow routes to different planning approaches based on project level:
 - **Level 2:** PRD + tech-spec (skips full architecture)
 - **Levels 3-4:** PRD → full create-architecture workflow
 
-Critical to v6's flow improvement is this workflow's integration with the bmm-workflow-status.md tracking document, which maintains project state across sessions, tracks which agents participate in each phase, and provides continuity for multi-session planning efforts. The workflow can resume from any point, intelligently detecting existing artifacts and determining next steps without redundant work. For UX-heavy projects, it can generate standalone UX specifications or AI frontend prompts from existing specs.
+Critical to v7's autonomous flow is this workflow's integration with the bmm-workflow-status.md tracking document, which maintains project state across sessions, tracks which agents participate in each phase, and provides continuity for multi-session planning efforts. The workflow can resume from any point, intelligently detecting existing artifacts and determining next steps without redundant work. For UX-heavy projects, it can generate standalone UX specifications or AI frontend prompts from existing specs.
 
 ## Key Features
 
@@ -255,4 +255,4 @@ For issues or questions:
 
 ---
 
-_Part of the BMad Method v6 - BMM (Method) Module_
+_Part of the BMad Method v7 - BMM (Method) Module_

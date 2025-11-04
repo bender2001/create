@@ -1,8 +1,8 @@
-# Technical Specification Workflow
+# Epic Technical Context Workflow (v7 - Autonomous)
 
 ## Overview
 
-Generate a comprehensive Technical Specification for a single epic from PRD, Epics file and Architecture to produce a document with full acceptance criteria and traceability mapping. Creates detailed implementation guidance that bridges business requirements with technical execution.
+Generate epic-level technical context for autonomous story implementation. This v7 workflow creates targeted guidance for the DEV agent, including tech stack patterns, implementation strategies, and epic-specific considerations. Unlike the comprehensive tech-spec workflow, this produces focused context optimized for autonomous development.
 
 ## Key Features
 
@@ -192,4 +192,4 @@ For issues or questions:
 
 ---
 
-_Part of the BMad Method v6 - BMM (Method) Module_
+_Part of the BMad Method v7 - BMM (Method) Module_

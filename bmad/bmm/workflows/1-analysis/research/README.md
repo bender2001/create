@@ -241,7 +241,7 @@ research/
 
 ### All Research Types
 
-- BMAD Core v6 project structure
+- BMAD Core v7 project structure
 - Web search capability (for real-time research)
 - Access to research data sources
 
@@ -432,7 +432,7 @@ For issues or questions:
 - Check validation against `checklist.md`
 - Examine router logic in `instructions-router.md`
 - Review research type-specific instructions
-- Consult BMAD Method v6 documentation
+- Consult BMAD Method v7 documentation
 
 ## Migration from v1.0 market-research
 
@@ -451,4 +451,4 @@ All market research functionality is preserved and enhanced in v2.0.0.
 
 ---
 
-_Part of the BMad Method v6 - BMM (BMad Method) Module - Empowering systematic research and analysis_
+_Part of the BMad Method v7 - BMM (BMad Method) Module - Empowering systematic research and analysis_

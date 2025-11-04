@@ -1,11 +1,13 @@
-# Story Context Assembly Workflow
+# Story Context Assembly Workflow (v7 - Enhanced)
 
 ## Overview
 
-Assembles a dynamic Story Context XML by pulling latest documentation and existing code/library artifacts relevant to a drafted story. Creates comprehensive development context for AI agents and developers working on specific stories.
+Assembles a dynamic Story Context XML by pulling latest documentation and existing code/library artifacts relevant to a drafted story. Creates comprehensive development context for autonomous AI implementation with v7 tech stack guidance.
 
 ## Key Features
 
+- **Tech Stack Injection (v7)** - Injects complete React/Vite + NestJS/Mercurius patterns and best practices
+- **Autonomous Development Guidance (v7)** - Includes retry strategies, auto-fix patterns, and error recovery
 - **Automated Context Discovery** - Scans documentation and codebase for relevant artifacts
 - **XML Output Format** - Structured context optimized for LLM consumption
 - **Dependency Detection** - Identifies frameworks, packages, and technical dependencies
@@ -231,4 +233,4 @@ For issues or questions:
 
 ---
 
-_Part of the BMad Method v6 - BMM (Method) Module_
+_Part of the BMad Method v7 - BMM (Method) Module_
