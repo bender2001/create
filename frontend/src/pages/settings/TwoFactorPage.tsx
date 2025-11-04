@@ -1,19 +1,8 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { gql } from '@apollo/client';
+import { ENABLE_2FA } from '../../graphql/mutations/enable2FA';
+import { VERIFY_2FA } from '../../graphql/mutations/verify2FA';
 import * as S from './TwoFactorPage.styles';
-
-const ENABLE_2FA = gql`
-  mutation Enable2FA {
-    enable2FA
-  }
-`;
-
-const VERIFY_2FA = gql`
-  mutation Verify2FA($token: String!) {
-    verify2FA(token: $token)
-  }
-`;
 
 interface TwoFactorFormData {
   token: string;

@@ -1,25 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { gql } from '@apollo/client';
+import { GET_ACTIVE_SESSIONS } from '../../graphql/queries/getActiveSessions';
+import { REVOKE_SESSION } from '../../graphql/mutations/revokeSession';
 import * as S from './SessionsPage.styles';
-
-const GET_SESSIONS = gql`
-  query GetActiveSessions {
-    getActiveSessions {
-      id
-      deviceId
-      platform
-      ipAddress
-      lastActive
-      createdAt
-    }
-  }
-`;
-
-const REVOKE_SESSION = gql`
-  mutation RevokeSession($sessionId: String!) {
-    revokeSession(sessionId: $sessionId)
-  }
-`;
 
 interface Session {
   id: string;
@@ -43,7 +25,7 @@ export const SessionsPage: React.FC = () => {
           'Authorization': `Bearer ${accessToken}`,
         },
         body: JSON.stringify({
-          query: GET_SESSIONS.loc?.source.body,
+          query: GET_ACTIVE_SESSIONS.loc?.source.body,
         }),
       });
 

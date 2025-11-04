@@ -1,24 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { gql } from '@apollo/client';
+import { SET_USERNAME } from '../../graphql/mutations/setUsername';
+import { CHECK_USERNAME_AVAILABILITY } from '../../graphql/queries/checkUsernameAvailability';
 import * as S from './ProfileSetupPage.styles';
-
-const SET_USERNAME = gql`
-  mutation SetUsername($username: String!) {
-    setUsername(username: $username) {
-      id
-      username
-      displayName
-    }
-  }
-`;
-
-const CHECK_USERNAME = gql`
-  query CheckUsernameAvailability($username: String!) {
-    checkUsernameAvailability(username: $username)
-  }
-`;
 
 interface ProfileFormData {
   username: string;
@@ -55,7 +40,7 @@ export const ProfileSetupPage: React.FC = () => {
             'Authorization': `Bearer ${accessToken}`,
           },
           body: JSON.stringify({
-            query: CHECK_USERNAME.loc?.source.body,
+            query: CHECK_USERNAME_AVAILABILITY.loc?.source.body,
             variables: { username },
           }),
         });

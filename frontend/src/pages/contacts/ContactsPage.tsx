@@ -1,29 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { gql } from '@apollo/client';
+import { GET_CONTACTS } from '../../graphql/queries/getContacts';
+import { SYNC_CONTACTS } from '../../graphql/mutations/syncContacts';
 import * as S from './ContactsPage.styles';
-
-const GET_CONTACTS = gql`
-  query GetContacts {
-    getContacts {
-      id
-      phoneNumber
-      username
-      displayName
-      profilePhotoUrl
-    }
-  }
-`;
-
-const SYNC_CONTACTS = gql`
-  mutation SyncContacts($phoneNumbers: [String!]!) {
-    syncContacts(phoneNumbers: $phoneNumbers) {
-      id
-      phoneNumber
-      username
-      displayName
-    }
-  }
-`;
 
 interface Contact {
   id: string;
