@@ -22,8 +22,9 @@ const CHECK_USERNAME = gql`
 
 interface ProfileFormData {
   username: string;
-  displayName: string;
-  bio: string;
+  displayName?: string;
+  bio?: string;
+  photo?: FileList;
 }
 
 export const ProfileSetupPage: React.FC = () => {
@@ -137,6 +138,36 @@ export const ProfileSetupPage: React.FC = () => {
           )}
         </S.FormGroup>
 
+        <S.FormGroup>
+          <S.Label htmlFor="displayName">Display Name (Optional)</S.Label>
+          <S.Input
+            id="displayName"
+            type="text"
+            placeholder="John Doe"
+            {...register('displayName')}
+          />
+        </S.FormGroup>
+
+        <S.FormGroup>
+          <S.Label htmlFor="bio">Bio (Optional)</S.Label>
+          <S.Input
+            id="bio"
+            type="text"
+            placeholder="Tell us about yourself..."
+            {...register('bio')}
+          />
+        </S.FormGroup>
+
+        <S.FormGroup>
+          <S.Label htmlFor="photo">Profile Photo (Optional)</S.Label>
+          <S.Input
+            id="photo"
+            type="file"
+            accept="image/*"
+            {...register('photo')}
+          />
+        </S.FormGroup>
+
         {errorMessage && (
           <S.ErrorMessage>{errorMessage}</S.ErrorMessage>
         )}
@@ -146,7 +177,7 @@ export const ProfileSetupPage: React.FC = () => {
           disabled={loading || usernameAvailable === false}
           $disabled={loading || usernameAvailable === false}
         >
-          {loading ? 'Setting Username...' : 'Continue'}
+          {loading ? 'Setting Up Profile...' : 'Complete Profile'}
         </S.SubmitButton>
       </S.Form>
     </S.Container>
